@@ -22,7 +22,7 @@ projects and how to get involved: [oshe.io](https://oshe.io).
 | Folder | Contents |
 |---|---|
 | `CAD/` | `V3-Active`, `V2-Legacy`, `V1-Legacy` (STEP, STL, 3MF) |
-| `BOMs/` | bills of materials |
+| `BOMs/` | V1/V2 bills of materials; the V3 one is in the docs (`Documentation/docs/build/bom.md`) |
 | `Software/pnpvision/` | machine software (Python) |
 | `Software/Slicer/` | pnpslice (Python, Qt) |
 | `Software/Klipper/` | Klipper and touchscreen configuration |

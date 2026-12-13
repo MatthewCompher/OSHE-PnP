@@ -9,7 +9,7 @@
 | Job | `jobs/Test PCB-top-0603.job.json`: 23 x 0603 resistors |
 | Parts | 0603 resistors on 8 mm paper tape in feeder F1 |
 | Tip | N08 (board touch Z 39.5, inspect Z 34.6) |
-| Air | compressor ~60 psi |
+| Air | compressor ~70 psi |
 | Room | indoor lab, normal ceiling light; machine lights as configured (frame strip 15 %) |
 | Operator steps allowed | load the board, load tape, Vision home, Start; answer dialogs |
 
