@@ -161,7 +161,7 @@ def test_part_on_its_side_is_rejected(monkeypatch, short_mm, ok):
     monkeypatch.setattr(upcam, "measure_part",
                         lambda *a, **k: PartMeasure((100.0, 100.0), long_px, short_px, 0.0, 0.93 * long_px * short_px))
     cam = upcam.UpCam(None, lens, None, motion)
-    res = cam.inspect((1.6, 0.8), 0.3, img=np.zeros((200, 200, 3), np.uint8), min_width_frac=0.9)
+    res = cam.inspect((1.6, 0.8), 0.3, img=np.full((200, 200, 3), 100, np.uint8), min_width_frac=0.9)
     assert res["ok"] is ok
     if not ok:
         assert "on its side" in res["reason"]

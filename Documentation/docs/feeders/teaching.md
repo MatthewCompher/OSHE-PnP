@@ -15,6 +15,19 @@ and again if the feeder moves.
    - For a hand-loaded track without a servo: `--manual --tape-angle <deg>`.
 4. Lift the nozzle.
 
+## Two parts per stroke (0402)
+
+0402 paper tape has a pocket every **2 mm**, but the lever moves the tape one 4 mm sprocket hole,
+so each stroke shows two parts. Teach both, in the order to pick them:
+
+```bash
+python -m pnpvision teach-feeder F1 --servo 1 --package R_0402_1005Metric   # first part
+python -m pnpvision teach-feeder F1 --pocket 2                              # the next one, ~2 mm along
+```
+
+The feeder then strokes only after the second pick. An empty pocket just moves on to the next
+one. Teaching pocket 1 again (with `--package`) goes back to one part per stroke.
+
 The saved spot is in `calibration/feeders.json`. During jobs the pick position refines itself
 from the up camera (how far off-centre each part was picked).
 

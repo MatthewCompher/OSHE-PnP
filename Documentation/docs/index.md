@@ -16,7 +16,8 @@ Made by students of the **Open Source Hardware Enterprise** at Michigan Technolo
 [oshe.io](https://oshe.io) · every file is on
 [GitHub](https://github.com/OSHE-Github/OSHE-PnP).
 
-[Begin here](overview/index.md){ .md-button .md-button--primary }
+[Start here: state of the machine](start-here.md){ .md-button .md-button--primary }
+[How it works](overview/index.md){ .md-button }
 [Run a job](operate/index.md){ .md-button }
 [See the results](testing/results.md){ .md-button }
 

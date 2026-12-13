@@ -679,6 +679,10 @@ def cmd_tip(cfg, a):
         t["board_touch_z"] = a.board_touch_z
     if a.inspect_z is not None:
         t["inspect_z"] = a.inspect_z
+    for k in ("rmin", "rmax", "thresh"):          # bore finder for the re-centre at a tip change
+        v = getattr(a, f"bore_{k}", None)
+        if v is not None:
+            t.setdefault("bore", {})[k] = v
     tips[a.name] = t
     upd = {"tips": tips}
     if a.current:
@@ -695,6 +699,30 @@ def cmd_teach_feeder(cfg, a):
     ms = MS.load(C.rel(cfg, "calibration/machine.json"))
     path = _feeders_path(cfg)
     bank = FeederBank.load(path)
+    pocket = getattr(a, "pocket", 1) or 1
+    if pocket > 1:
+        # another pocket of the same stroke: keep everything taught with pocket 1
+        old = bank.get(a.id)
+        if old is None or old.kind != "servo":
+            raise SystemExit(f"teach {a.id} (pocket 1) first, as a servo feeder")
+        pk = list(old.d.get("pockets") or [old.d["xy"]])
+        if pocket > len(pk) + 1:
+            raise SystemExit(f"{a.id} has {len(pk)} pocket(s): teach pocket {len(pk) + 1} next")
+        pk = pk[:pocket - 1] + [[x, y]] + pk[pocket:]
+        old.d.update(pockets=pk, next_pocket=0, pocket_learned=[[0.0, 0.0] for _ in pk])
+        bank.save(path)
+        step = np.hypot(x - pk[pocket - 2][0], y - pk[pocket - 2][1])
+        dz = z - float(old.d["part_top_z"])
+        print(f"feeder {a.id} pocket {pocket}: X{x:.3f} Y{y:.3f}, {step:.2f} mm from pocket {pocket - 1} "
+              f"(0402 tape: expect ~2.0). {len(pk)} pockets per stroke, picked in that order.")
+        if not 1.0 <= step <= 6.0:
+            print(f"  check: {step:.2f} mm is not one pocket pitch; is the nozzle on the right part?")
+        if abs(dz) > 0.3:
+            print(f"  check: touched at Z{z:.2f}, pocket 1 at Z{float(old.d['part_top_z']):.2f} "
+                  f"({dz:+.2f} mm); pocket 1's Z is used for both")
+        return
+    if not a.package:
+        raise SystemExit("give --package (the KiCad footprint name, as in the job)")
     d = {"id": a.id, "kind": "manual" if a.manual else "servo", "xy": [x, y], "part_top_z": z,
          "teach_tip": ms.get("current_tip"), "package": a.package, "value": a.value or "",
          "learned_xy": [0.0, 0.0]}
@@ -783,7 +811,8 @@ def cmd_feeder_cycle(cfg, a):
     if bin_xy is None:
         raise SystemExit("no reject bin (teach-bin, or the plate layout in config.toml)")
     bus = _feeder_bus(cfg)
-    fd = FeederBank.load(_feeders_path(cfg), bus).get(a.feeder)
+    bank = FeederBank.load(_feeders_path(cfg), bus)
+    fd = bank.get(a.feeder)
     if fd is None:
         raise SystemExit(f"feeder {a.feeder} not in {_feeders_path(cfg)}")
     if fd.kind != "servo":
@@ -792,7 +821,8 @@ def cmd_feeder_cycle(cfg, a):
     if not (mr.safe_travel_z < pick_z <= 40.0):
         raise SystemExit(f"pick Z {pick_z:.2f} outside Z{mr.safe_travel_z}..40")
     xy = fd.pick_xy()
-    print(f"{a.n} cycles: {fd.id} (slot {fd.d['servo']}, {fd.package}) at X{xy[0]:.3f} Y{xy[1]:.3f} "
+    pockets = f", {fd.n_pockets} pockets per stroke, next pocket {fd.pocket + 1}" if fd.n_pockets > 1 else ""
+    print(f"{a.n} cycles: {fd.id} (slot {fd.d['servo']}, {fd.package}{pockets}) at X{xy[0]:.3f} Y{xy[1]:.3f} "
           f"Z{pick_z:.2f} (tip {tip}) -> reject bin X{bin_xy[0]:.2f} Y{bin_xy[1]:.2f} ({src}); no vision")
     if not a.yes and input("Machine homed, part in the pick pocket, bin empty? Start? [y/N] ").strip().lower() != "y":
         return
@@ -802,6 +832,7 @@ def cmd_feeder_cycle(cfg, a):
         for i in range(1, a.n + 1):
             t0 = time.time()
             fd.ready()
+            xy = fd.pick_xy()                      # multi-pocket feeders: changes every pick
             mr.move_abs(x=float(xy[0]), y=float(xy[1]))
             mr.move_abs(z=pick_z - approach, feedrate=zf["approach"])
             mr.move_abs(z=pick_z, feedrate=zf["touch"])
@@ -824,6 +855,7 @@ def cmd_feeder_cycle(cfg, a):
             print("could not release / lift:", e)
         mr.set_stream(False)
         bus.close()
+        bank.save(_feeders_path(cfg))              # which pocket comes next
     if times:
         print(f"{len(times)} cycles, mean {np.mean(times):.1f} s. Count the parts in the bin: "
               f"pick rate = parts / {len(times)} (spec: 95 % = {int(np.ceil(0.95 * len(times)))}).")
@@ -1111,9 +1143,13 @@ def _run_job(cfg, a, hmi):
         shots = [0]
 
         def up_inspect(body, flip_check=False):
-            img = up.frame()
+            img = up.frame_checked()
             shots[0] += 1
             name = os.path.join(img_dir, f"up{shots[0]:04d}.png")
+            if up.is_blank(img):
+                # camera dropped out: inspect() reports no_frame and run_job waits for you
+                log_db.log("inspect", ok=False, part_id=name, reason="up camera gives no picture")
+                return {"ok": False, "reason": "up camera gives no picture (NO SIGNAL)", "no_frame": True}
             cv2.imwrite(name, img)
             tol = float(rc.get("size_tol_mm", 0.3))   # per side
             return up.inspect(tuple(body) if body else None, tol, log_db, img=img, part_id=name,
@@ -1130,7 +1166,9 @@ def _run_job(cfg, a, hmi):
             old = np.asarray(ms["up_cam_xy_mm"], float)
             mr.move_abs(x=float(old[0]), y=float(old[1]))
             mr.move_abs(z=t["inspect_z"], feedrate=300)
-            grab = lambda: up_lens.undistort(up_cam.fresh(settle_s=cfg["moonraker"]["settle_s"]))
+            # lit, like the part inspections and check-machine: an unlit frame (up light still off
+            # after a power-on, 2026-12-11) found a dark blob 9.7 mm away and the job stopped
+            grab = up.frame
             res = center_on(grab, locate, lambda dx, dy: mr.move_rel(dx, dy, stay_low=True), up_motion,
                             (up_lens.newK[0, 2], up_lens.newK[1, 2]), max_step_mm=mr.MAX_LOW_XY_MM * 0.8)
             lift(mr, feedrate=600)
@@ -1422,11 +1460,17 @@ def main():
     p.add_argument("--board-touch-z", type=float, help="Z where this tip touches the bare board top")
     p.add_argument("--inspect-z", type=float, help="Z with a part on this tip in focus over the up camera")
     p.add_argument("--current", action="store_true", help="this tip is on the nozzle now")
+    p.add_argument("--bore-rmin", type=float, help="up camera: smallest bore radius, px (default 8)")
+    p.add_argument("--bore-rmax", type=float, help="up camera: largest bore radius, px (default 30)")
+    p.add_argument("--bore-thresh", type=float, help="up camera: bore black/white cut-off (default 40)")
     p = sub.add_parser("teach-feeder", help="nozzle lowered onto the part in the pocket: save the pick spot")
     p.add_argument("id", help="e.g. F1")
     p.add_argument("--servo", type=int, help="feeder slot (Klipper [servo feeder_N], left to right)")
     p.add_argument("--manual", action="store_true", help="manual track (no servo)")
-    p.add_argument("--package", required=True, help="KiCad footprint name, as in the job")
+    p.add_argument("--package", help="KiCad footprint name, as in the job (needed for pocket 1)")
+    p.add_argument("--pocket", type=int, default=1,
+                   help="2, 3..: another part of the same stroke (0402: the next pocket, 2 mm along); "
+                        "teach pocket 1 first. Teaching pocket 1 again goes back to one part per stroke")
     p.add_argument("--value", help="only parts with this value (default: any)")
     p.add_argument("--tape-angle", type=float,
                    help="machine angle of the part's rot-0 orientation in the pocket (parts with a pin 1)")

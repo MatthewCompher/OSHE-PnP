@@ -16,7 +16,8 @@ This section takes you from a donor Ender 3 to a machine ready for [Software Set
 4. [Electronics and wiring](electronics.md)
 5. [Pneumatics](pneumatics.md)
 6. [Feeder hardware](feeders.md)
-7. Then: [Software Setup](../software/index.md) and [Calibration](../calibration/index.md)
+7. [Reel holder](reel-holder.md)
+8. Then: [Software Setup](../software/index.md) and [Calibration](../calibration/index.md)
 
 ## Before you start
 
@@ -45,7 +46,7 @@ Everything is open source: start from [oshe.io](https://oshe.io) or go straight 
 
 | What | Repository folder |
 |---|---|
-| CAD (STEP, STL, 3MF) | `CAD/V3-Active/` (Framing, X-Axis, Staging, Feeder, Electrical) |
+| CAD (STEP, STL, 3MF) | `CAD/V3-Active/` (Framing, X-Axis, Staging, Feeder, Electrical); the reel holder is in `Feeder/Tape Alignment` |
 | Bill of materials | `BOMs/` |
 | Klipper configuration | `Software/Klipper/` |
 | Machine software | `Software/pnpvision/` |

@@ -60,7 +60,7 @@ class Camera:
         with self._lock:
             return (None if self._frame is None else self._frame.copy()), self._t
 
-    def fresh(self, settle_s=0.15, timeout=2.0):
+    def fresh(self, settle_s=0.15, timeout=2.0, blank_wait_s=None):
         """Return a frame captured at least `settle_s` from now (covers USB/driver latency)."""
         deadline_t = time.monotonic() + settle_s
         t_end = time.monotonic() + settle_s + timeout
@@ -83,6 +83,16 @@ class Camera:
 
     def __exit__(self, *a):
         self.stop()
+
+
+class CameraNoSignal(RuntimeError):
+    """The camera server sends its black 'NO SIGNAL' card: the USB camera dropped out."""
+
+
+def is_blank(img):
+    """ustreamer's 'NO SIGNAL' card / an all-black frame (mean ~1.5 of 255; a lit view is ~75)."""
+    import numpy as np
+    return img is None or float(np.mean(img)) < 8.0
 
 
 class SnapshotCamera:
@@ -124,7 +134,23 @@ class SnapshotCamera:
     def latest(self):
         return (None if self._frame is None else self._frame.copy()), self._t
 
-    def fresh(self, settle_s=0.15, timeout=2.0):
+    def fresh(self, settle_s=0.15, timeout=2.0, blank_wait_s=3.0):
+        """Raises CameraNoSignal if the frame is still the black 'NO SIGNAL' card after
+        blank_wait_s (2026-12-11: both cameras dropped out; check-board 'passed' two parts on
+        black frames and the job let a part go over the up camera)."""
+        frame = self._fresh(settle_s, timeout)
+        if blank_wait_s is None:                 # caller expects a dark frame (light-off reference)
+            return frame
+        t_end = time.monotonic() + blank_wait_s
+        while is_blank(frame):
+            if time.monotonic() > t_end:
+                raise CameraNoSignal(f"{self.name}: camera gives no picture (NO SIGNAL): USB camera "
+                                     "dropped out? Check the Mainsail view; a reboot brings it back")
+            time.sleep(0.5)
+            frame = self._fresh(0.0, timeout)
+        return frame
+
+    def _fresh(self, settle_s, timeout):
         time.sleep(settle_s)
         _, ts0 = self._fetch()
         t_end = time.monotonic() + timeout

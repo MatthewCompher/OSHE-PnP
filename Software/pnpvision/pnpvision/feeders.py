@@ -18,6 +18,10 @@ feeders.json:
   kind "manual": no servo; the runner asks you to advance the tape before each pick.
   value "" = any value of that package. tape_angle_deg: machine-frame angle of the part's job
   rot-0 orientation as it sits in the pocket (only needed for parts with a pin 1).
+  Several parts per stroke (0402 tape has a pocket every 2 mm, the lever moves one 4 mm hole):
+  "pockets": [[x, y], [x, y]] in pick order (pocket 1 = "xy"), taught with
+  `teach-feeder F1 --pocket 2`; "next_pocket" = the one the next pick takes (saved after a job);
+  "pocket_learned" = learned_xy per pocket. The feeder strokes only after the last pocket.
 
 Nano protocol (feeder_nano.ino): "F<n>\n" -> "OK FEED <n> QUEUED", later "OK FEED <n> DONE";
 "?\n" -> "STATE ...". Strokes run one at a time (current limit of the 5 V rail).
@@ -123,14 +127,35 @@ class Feeder:
         self.d, self.bus, self.ask = d, bus, ask
         self.d.setdefault("learned_xy", [0.0, 0.0])
         self.by_hand = False       # run-job --no-feeders: you put each part in the pocket
+        self.picked = 0            # pocket of the last pick try (set by after_pick)
 
     id = property(lambda s: s.d["id"])
     kind = property(lambda s: s.d.get("kind", "servo"))
     package = property(lambda s: s.d.get("package", ""))
     value = property(lambda s: s.d.get("value", ""))
 
+    # -- pockets: one stroke can present several parts (0402 paper tape: 2 mm pockets, 4 mm holes) --
+    @property
+    def n_pockets(self):
+        return max(len(self.d.get("pockets") or []), 1)
+
+    @property
+    def pocket(self):
+        """Index of the pocket the next pick takes (0 = the first one taught)."""
+        return int(self.d.get("next_pocket", 0)) % self.n_pockets
+
+    def _learned(self, k):
+        if self.n_pockets == 1:
+            return self.d["learned_xy"]
+        pl = self.d.setdefault("pocket_learned", [])
+        while len(pl) < self.n_pockets:
+            pl.append([0.0, 0.0])
+        return pl[k]
+
     def pick_xy(self):
-        return np.asarray(self.d["xy"], float) + np.asarray(self.d["learned_xy"], float)
+        k = self.pocket
+        base = self.d["pockets"][k] if self.n_pockets > 1 else self.d["xy"]
+        return np.asarray(base, float) + np.asarray(self._learned(k), float)
 
     def ready(self):
         """Make sure a part is in the pocket before picking."""
@@ -141,17 +166,30 @@ class Feeder:
             self.bus.wait(self.d["servo"])
 
     def after_pick(self):
-        """Start the next stroke right away: it runs while the head inspects and places."""
+        """Called right after every pick try (good or empty). With several pockets per stroke, go
+        to the next pocket; only after the last one start the next stroke (it runs while the head
+        inspects and places). An empty pocket therefore just moves on: no part is skipped twice."""
+        self.picked = self.pocket
+        if self.n_pockets > 1:
+            nxt = self.picked + 1
+            self.d["next_pocket"] = nxt % self.n_pockets
+            if nxt < self.n_pockets:
+                return
         if self.kind == "servo" and self.bus is not None and not self.by_hand:
             self.bus.feed(self.d["servo"])
 
     def learn(self, grab_offset_mm):
         """Up camera: the part sat at grab_offset (part centre minus nozzle axis), so the pocket
-        is that far from where we picked."""
+        it came from is that far from where we picked."""
         g = np.asarray(grab_offset_mm, float)
         if np.linalg.norm(g) > self.LEARN_LIMIT_MM:
             return
-        self.d["learned_xy"] = (np.asarray(self.d["learned_xy"], float) + self.LEARN_GAIN * g).tolist()
+        k = getattr(self, "picked", self.pocket)
+        new = (np.asarray(self._learned(k), float) + self.LEARN_GAIN * g).tolist()
+        if self.n_pockets == 1:
+            self.d["learned_xy"] = new
+        else:
+            self.d["pocket_learned"][k] = new
 
 
 class FeederBank:

@@ -49,7 +49,7 @@ parts list are in the docs: [Print the Parts](../Documentation/docs/build/printi
 
 > [!WARNING]
 > **Still being added (Ongoing):** `/Toolhead` (the LumenPnP-based CP40 head as built),
-> `/Feeder/0816 Feeder` (the modified servo feeder body), `/Electrical/Electrical Mounts` (the
+> `/Feeder/Modified 0816 Feeder` (the modified servo feeder body), `/Electrical/Electrical Mounts` (the
 > brackets for the electronics), and `PnP_Full_Assembly_V3.step` (**master file**). Native CAD
 > files (Fusion 360 / SolidWorks / Onshape) are also to come.
 
