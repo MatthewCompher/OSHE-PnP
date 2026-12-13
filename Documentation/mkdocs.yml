@@ -92,6 +92,7 @@ extra:
 
 nav:
   - Home: index.md
+  - Start Here (Dec 2026): start-here.md
   - Get to Know It:
       - How It Works: overview/index.md
       - Specifications: overview/specs.md

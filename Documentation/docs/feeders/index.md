@@ -24,9 +24,12 @@ pnpvision run-job -> Moonraker -> FEEDER_TOGGLE SLOT=1 -> Klipper -> Arduino Uno
 
 | Slot | Uno pin | Stroke | State |
 |---|---|---|---|
-| F1 | D5 (`uno:PD5`) | 90° | **in use**, 0603 resistors |
-| F2 | D6 (`uno:PD6`) | 105° | abandoned (servo gears stripped) |
-| F3 | D3 (`uno:PD3`) | 90° | abandoned (lever doesn't catch/release reliably) |
+| F1 | D3 (`uno:PD3`) | 105° | works with 0805; linked to camera drops, see [Start Here](../start-here.md#1-cameras-disconnect-while-f1-is-working) |
+| F2 | D6 (`uno:PD6`) | 105° | works with 0805; claw needs help with 0402 tape |
+| F3 | D5 (`uno:PD5`) | 90° | works with 0603 |
+
+All three feeders were rebuilt with new servos in late November; slots 1 and 3 were swapped on
+2026-12-07 to match the wiring. State as of December 2026: [Start Here](../start-here.md).
 
 Pages: [Loading Tape](loading-tape.md) · [Teaching a Feeder](teaching.md) ·
 [Testing and Troubleshooting](troubleshooting.md)
