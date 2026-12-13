@@ -33,3 +33,4 @@ Software/pnpvision/jobs/*-usb.job.json
 
 # Claude Code session settings (local preview config etc.): personal, never commit
 .claude/
+Software/Slicer/tests/fixtures/Test PCB/.history/

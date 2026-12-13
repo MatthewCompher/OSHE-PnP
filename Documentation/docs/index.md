@@ -16,7 +16,8 @@ Made by students of the **Open Source Hardware Enterprise** at Michigan Technolo
 [oshe.io](https://oshe.io) · every file is on
 [GitHub](https://github.com/OSHE-Github/OSHE-PnP).
 
-[Begin here](overview/index.md){ .md-button .md-button--primary }
+[Start here: state of the machine](start-here.md){ .md-button .md-button--primary }
+[How it works](overview/index.md){ .md-button }
 [Run a job](operate/index.md){ .md-button }
 [See the results](testing/results.md){ .md-button }
 
@@ -29,9 +30,14 @@ Made by students of the **Open Source Hardware Enterprise** at Michigan Technolo
 <div><strong>331 / 331</strong><span>vision decisions correct</span></div>
 </div>
 
-<figure class="oshe-video" markdown>
+<figure class="oshe-photo">
+<img src="assets/hero.jpg" alt="The OSHE Pick and Place V3 with its reel holder, tape feeders and touchscreen">
+<figcaption>V3 in the lab: reels in the holder at the front, three tape feeders, touchscreen on the right.</figcaption>
+</figure>
+
+<figure class="oshe-video">
 <video src="assets/media/job-realtime.mp4" autoplay loop muted playsinline></video>
-<figcaption>Three 0603 resistors placed at real speed (about 7 s each), then the finished board.</figcaption>
+<figcaption>Placing parts on a test board at real speed.</figcaption>
 </figure>
 
 !!! info "Project state: functional prototype (V3, Fall 2026)"
@@ -107,4 +113,4 @@ Made by students of the **Open Source Hardware Enterprise** at Michigan Technolo
 
 Use the search box at the top to find anything else.
 
-*Sponsored by **Harbor Country Marine**, New Buffalo, MI ([Project](project/index.md#sponsors)).*
+*Sponsored by **Harbor Country Marine** ([Project](project/index.md#sponsors)).*

@@ -19,7 +19,17 @@ The toolhead takes **Samsung CP40** nozzle tips. They pull straight off and push
    then centre the up camera on it (`calibrate-motion --cam up --center-only`).
 5. Run the [Recovery Check](../calibration/recovery.md) if the holder was touched.
 
-A job that needs a different tip asks you to swap it, then re-centres by itself.
+A job that needs a different tip asks you to swap it, then re-centres by itself. Before the first pick of each
+package it also looks at the **empty** tip over the up camera. If the bare tip already passes as
+that part (an N08's face is about 0.85 x 0.8 mm, close to an 0402), it stops and asks for a
+smaller tip, because an empty pick-up could not be told apart from a part.
+
+To give a package a different tip, add to `config.toml`:
+
+```toml
+[packages."R_0402_1005Metric"]
+tip = "N045"
+```
 
 !!! tip "A bent or clogged tip"
     shows up as parts picked off-centre or "empty" pickups with the part still in the pocket. Look at

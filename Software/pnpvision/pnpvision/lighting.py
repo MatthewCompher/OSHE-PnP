@@ -126,7 +126,7 @@ def grab_lit(cam, light, lens=None, settle_s=0.2, subtract_ambient=False, keep_o
         if subtract_ambient and not keep_on:
             if light.is_on:
                 light.off()
-            dark = cam.fresh(settle_s=settle_s)
+            dark = cam.fresh(settle_s=settle_s, blank_wait_s=None)   # light off: may be black
         switched = not light.is_on
         if switched:
             light.on()

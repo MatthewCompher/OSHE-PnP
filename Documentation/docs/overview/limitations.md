@@ -3,7 +3,10 @@
 What V3 can't do yet, or does with a caveat. Each item is also on the [Roadmap](../project/roadmap.md).
 
 ## Feeders
-- **One working feeder (F1).** Feeders 2 and 3 were built but abandoned for this release: one
+!!! note "Updated December 2026"
+    All three feeders now run; the open feeder problems are on [Start Here](../start-here.md#open-problems).
+
+- **(November) One working feeder (F1).** Feeders 2 and 3 were built but abandoned for this release: one
   servo stripped its gears, and the other feeder's lever did not reliably catch and release the
   tape holes. Jobs place one package type (0603 resistors on F1); other packages can be loaded by
   hand with the job's **No feeders** option.

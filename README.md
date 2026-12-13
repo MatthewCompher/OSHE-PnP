@@ -8,9 +8,7 @@
 
 <div align="center">
 
-![V3 placing 0603 resistors at real speed](Documentation/docs/assets/media/job-realtime.gif)
-
-*V3 placing 0603 resistors at real speed: feed, pick, up-camera check, place.*
+![The OSHE Pick and Place V3 with its reel holder, tape feeders and touchscreen](Documentation/docs/assets/hero.jpg)
 
 </div>
 
@@ -54,6 +52,7 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 
 | Start here | Link |
 |---|---|
+| **State of the machine, open problems (Dec 2026)** | [Documentation/docs/start-here.md](Documentation/docs/start-here.md) |
 | How it works, specs | [Documentation/docs/overview](Documentation/docs/overview/index.md) |
 | **Safety** (read first) | [Documentation/docs/overview/safety.md](Documentation/docs/overview/safety.md) |
 | Building one | [Documentation/docs/build](Documentation/docs/build/index.md) |
@@ -73,10 +72,18 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 | [`Software/Klipper/`](Software/Klipper) | Klipper config (`printer.cfg`, macros, feeders, lights) and the touchscreen Job page |
 | [`Software/pnpvision/`](Software/pnpvision) | the machine software on the Pi: calibration, board alignment, job runner, reports |
 | [`Software/Slicer/`](Software/Slicer) | **pnpslice**: KiCad board -> job file (Windows app or Python) |
-| [`Software/Legacy-Marlin/`](Software/Legacy-Marlin), [`Software/feeder_nano/`](Software/feeder_nano) | old firmware, not used by V3 |
+| [`Software/Legacy-Marlin/`](Software/Legacy-Marlin) | old V1 firmware, not used by V3 |
 | [`Documentation/`](Documentation) | the documentation site (`docs/`) and sample machine outputs (`samples/`) |
 | [`Media/`](Media) | photos, renders, videos |
-| [`Archive/`](Archive) | earlier tools; the camera-calibration tool in there is still used by V3 |
+| [`Archive/`](Archive) | earlier tools and the obsolete Nano feeder firmware; the camera-calibration tool in there is still used by V3 |
+
+<div align="center">
+
+![V3 placing 0603 resistors at real speed](Documentation/docs/assets/media/job-realtime.gif)
+
+*V3 placing parts at real speed: feed, pick, up-camera check, place.*
+
+</div>
 
 ## 💻 Getting Started
 
@@ -113,9 +120,9 @@ Jake G and Isaac A (joined for V3).
 
 ## 🤝 Project Sponsors
 
-<img src="Media/Sponsors/harbor-country-marine.png" alt="Harbor Country Marine, New Buffalo, MI" width="320">
+<img src="Media/Sponsors/harbor-country-marine.png" alt="Harbor Country Marine" width="320">
 
-**Harbor Country Marine**, New Buffalo, MI: thank you for supporting the project.
+**Harbor Country Marine**: thank you for supporting the project.
 
 ---
 

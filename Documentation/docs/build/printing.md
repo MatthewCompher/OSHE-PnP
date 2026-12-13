@@ -49,7 +49,7 @@ for each back corner).
 ### Feeders
 | Folder | Notes |
 |---|---|
-| `Feeder/Tape Alignment/LeftEndV2`, `RightEndV2`, `RibV4` | tape guide parts, one set per feeder |
+| `Feeder/Tape Alignment/LeftEndV2`, `RightEndV2`, `RibV4` | [reel holder](reel-holder.md): one left end, one right end, and one more rib than you have reels |
 | `Feeder/Manual Feeder/ManualFeederLeftV2`, `RightV2` | a hand-loaded track (no servo) |
 
 ### Electrical
@@ -59,7 +59,7 @@ for each back corner).
 
 !!! warning "Ongoing: still being added"
     - **Toolhead** (`CAD/V3-Active/Toolhead/`): the LumenPnP-based head as built
-    - **Modified 0816 feeder** (`CAD/V3-Active/Feeder/0816 Feeder/`): the servo feeder body
+    - **Modified 0816 feeder** (`CAD/V3-Active/Feeder/Modified 0816 Feeder/`): the servo feeder body
     - **Electrical mounting brackets** (`CAD/V3-Active/Electrical/Electrical Mounts/`)
     - **Complete assembly** (`PnP_Full_Assembly_V3.step`)
     - Per-part quantities, and native CAD files (Fusion 360 / SolidWorks / Onshape)

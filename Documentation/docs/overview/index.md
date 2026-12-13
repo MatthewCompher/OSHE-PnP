@@ -6,6 +6,11 @@ The OSHE Pick and Place is an open-source hardware project of the
 The machine moves a single vacuum nozzle over a fixed plate. The board sits on the plate, the tape
 feeders sit at the front, and two cameras tell the software exactly where everything is.
 
+<figure class="oshe-photo">
+<img src="../assets/lab.jpg" alt="Front view of the V3 machine">
+<figcaption>Front view: tape comes up from the reels into the three feeders on the front rail; the touchscreen is on the right.</figcaption>
+</figure>
+
 ## The parts of the machine
 
 | Subsystem | What it is |

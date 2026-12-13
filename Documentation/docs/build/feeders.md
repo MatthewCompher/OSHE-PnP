@@ -2,7 +2,8 @@
 
 V3 uses the **0816 tape feeder** (original design by mgrl), via a low-profile worm-gear remix from
 MakerWorld that we modified further to fit standard fasteners. A hobby servo pushes a lever that advances the tape by one pocket (4 mm for 0603/0805
-paper tape). Files: `CAD/V3-Active/Feeder` (left end, right end, rib).
+paper tape). The modified feeder body (`Feeder/Modified 0816 Feeder`) is **Ongoing**. The reels sit in the
+[reel holder](reel-holder.md).
 
 1. Print one set of feeder parts per feeder.
 2. Assemble the mechanism following the original 0816 feeder documentation.
@@ -16,5 +17,5 @@ paper tape). Files: `CAD/V3-Active/Feeder` (left end, right end, rib).
     a lever that didn't reliably catch and release the tape). See
     [Known Limitations](../overview/limitations.md).
 
-Next: how the software drives the feeders, loading tape and teaching the pick position are in
+Next: the [reel holder](reel-holder.md). How the software drives the feeders, loading tape and teaching the pick position are in
 [Feeders](../feeders/index.md).

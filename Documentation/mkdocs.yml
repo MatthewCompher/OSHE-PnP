@@ -4,7 +4,9 @@
 # Build:    mkdocs build -f Documentation/mkdocs.yml --strict  -> Documentation/site/
 site_name: OSHE Pick and Place
 site_description: An open-source pick-and-place machine built from an Ender 3, by the Open Source Hardware Enterprise at Michigan Tech.
-site_url: https://oshe-github.github.io/OSHE-PnP/
+# The planned address (CNAME pnp -> oshe-github.github.io in oshe.io's DNS, see Documentation/README.md).
+# All links are relative, so the site also works at https://oshe-github.github.io/OSHE-PnP/ meanwhile.
+site_url: https://pnp.oshe.io/
 repo_url: https://github.com/OSHE-Github/OSHE-PnP
 repo_name: OSHE-Github/OSHE-PnP
 edit_uri: edit/main/Documentation/docs/
@@ -90,6 +92,7 @@ extra:
 
 nav:
   - Home: index.md
+  - Start Here (Dec 2026): start-here.md
   - Get to Know It:
       - How It Works: overview/index.md
       - Specifications: overview/specs.md
@@ -103,6 +106,7 @@ nav:
       - 4. Electronics and Wiring: build/electronics.md
       - 5. Pneumatics: build/pneumatics.md
       - 6. Feeder Hardware: build/feeders.md
+      - 7. Reel Holder: build/reel-holder.md
   - Software Setup:
       - software/index.md
       - 1. Install from Scratch: software/install.md
