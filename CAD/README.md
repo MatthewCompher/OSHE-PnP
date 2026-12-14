@@ -41,7 +41,7 @@ step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame
     * `TOP motor A` / `TOP motor B`: the two **back** corners with the motors (frame, upper and lower motor mounts)
     * `TOP idler A` / `TOP idler B`: the two **front** corners (upper and lower idlers, tensioner and its mount)
 * **/CoreXY Gantry**: the two XY joints (`UpperA` + `LowerA` right, `UpperB` + `LowerB` left) and `RailSpacer` (optional rail alignment strips)
-* **/Toolhead**: the LumenPnP-based toolhead as built (main body, block, motor block, belt clamps and tensioner, LED mounts, cable mounts, logo plate)
+* **/Toolhead**: the LumenPnP-based toolhead as built (main body, block, motor block, belt clamps and tensioner, LED mounts, cable mounts, logo plate), plus `PNP Toolhead.f3d`, the editable Fusion 360 design of the whole toolhead
 * **/Staging**: the plate and everything on it
     * `/Plate/Four Quarters` (tiles LL, LR, UL, UR) **or** `/Plate/Two Halves` (for a large printer; the "Camera" half has the up-camera opening), `/Plate/OPTIONAL Acrylic` (CNC-cut cover panel + DXF), `/Plate/Spacers` (needed when you skip the acrylic)
     * `/Brackets`: `PlateBracket` (adjustable height) and `Double M3 Bracket 20mm`
@@ -99,7 +99,7 @@ We utilize and build upon the work of the open-source community:
     * [Original 0816 Website](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder)
     * [0816 Low-Profile Worm Gear Feeder (pick and place)](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place#profileId-714997)
     * Our implementation references the original 0816 feeder with the low profile enhancements, modified to fit standard fastener hardware we had on hand `/V3-Active/Feeder`. Please follow their guides and documentation for additional information.
-    * **What's in the folder:** one STEP file with the parts we modified (`bigSide`, `LittleSide`, `tape spring lever`, `swiper`). The other printed parts are unchanged: download them from the remix on MakerWorld (link above). Purchased parts (servo, motor, inserts, fasteners) aren't modelled.
+    * **What's in the folder:** one STEP file with the parts we modified (`bigSide`, `LittleSide`, `tape spring lever`, `swiper`), and an `Inventor/` folder with the editable Inventor part files (`assembly_feeder_8mm v1.ipt`, `swiper.ipt`; no full assembly). The other printed parts are unchanged: download them from the remix on MakerWorld (link above). Purchased parts (servo, motor, inserts, fasteners) aren't modelled.
 
 ## Fabrication Guide
 * **Material (V3):** PLA unless stated otherwise; PETG for the upper and lower motor mounts. (V2: PETG for motor mounts, the Push Pull Feeder and structure.)

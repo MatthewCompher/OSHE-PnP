@@ -22,7 +22,7 @@ This section takes you from a donor Ender 3 to a machine ready for [Software Set
 
 ### Tools
 - Metric hex keys (M3, M5 hardware; 1.5 mm for set screws) and a metric wrench set
-- Needle-nose pliers, wire strippers, crimpers (JST and ferrules)
+- Needle-nose pliers, wire strippers, a ratcheting crimper for small terminals and a ferrule crimper (examples in the [Bill of Materials](bom.md#tools))
 - Soldering iron (heat-set inserts, LED wiring)
 - A 3D printer for large parts (tested: Bambu Lab A1, Prusa CORE One, Voron 2.4)
 - A computer to flash the SD card and run the slicer

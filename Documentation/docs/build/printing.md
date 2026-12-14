@@ -53,7 +53,8 @@ unless the table says differently.
 | `Toolhead/Logo Plate`, `Logo Insert` | | cosmetic; the insert can be a second colour |
 
 !!! warning "Ongoing"
-    Toolhead quantities are left blank until the toolhead guide is written.
+    Toolhead quantities are left blank until the toolhead guide is written. The editable Fusion
+    360 design of the whole toolhead is `Toolhead/PNP Toolhead.f3d`.
 
 **PUG** (parametric umbilical gland) grips each end of the wiring harness ("umbilical") that runs to
 the toolhead: it takes the strain off the wires and lets the harness flex a little. Our PUG mounts

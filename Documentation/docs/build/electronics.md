@@ -17,8 +17,9 @@
 | Down / up camera | Arducam 12MP USB / InnoMaker 720P USB | Pi |
 | Feeder servos and peel motors | one MG90S-type servo and one N20 peel motor per feeder ([Feeder Hardware](feeders.md)) | servo signal to the Uno; power from the **separate 5 V supply** |
 | Solenoid valve (TAILONZ 3V210-08, **12 V**) | vacuum on/off | Octopus **FAN2**, header jumper set to **12 V** |
-| 24 V supply, fuse | power for the Octopus | Octopus power input |
-| 5 V supply (Mean Well LRS-50-5) | feeder servos, Arduino, lights | servo 5 V rail, Uno, LED strips |
+| 24 V supply | power for the Octopus | Octopus power input |
+| Fuses | mains: the fuse in the AC inlet; 24 V: the blade fuses on the Octopus Pro's power inputs | AC inlet; Octopus |
+| 5 V supply (Mean Well LRS-50-5) | Raspberry Pi, feeder servos and peel motors, frame LEDs | Pi 5 V input, servo 5 V rail, LED strips (the Uno is powered over USB from the Pi) |
 
 ## Pin map
 
@@ -69,5 +70,5 @@ All TMC5160s share software SPI: SCLK PA5, MOSI PA7, MISO PA6.
 - **USB:** the Pi's four ports carry both cameras, the Uno and the Octopus. The SD card reader goes
   on a USB 3.0 hub on a blue port, together with the up camera - never the Octopus or the Uno, so a
   hub problem can't drop the Klipper link. Cameras are found by ID, so they can move ports.
-- **Power:** the 24 V line is fused. Don't split leads with tape: use a lever connector, ferrules or
+- **Power:** mains is fused at the AC inlet, and the 24 V inputs by the Octopus Pro's plug-in blade fuses (our board came with them fitted; the BIQU listing says the H723 version may ship without, so check yours). Don't split leads with tape: use a lever connector, ferrules or
   a proper splice.
