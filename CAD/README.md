@@ -51,8 +51,7 @@ step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame
 * **/Master Assembly**: the whole machine as `F2026 Assembly.zip` (the STEP file, zipped from ~96 MB to ~15 MB; unzip, then open in any CAD program). For editing in Fusion 360 there is also an optional archive, `F2026.Assembly.f3z` (~118 MB), too big for the repository: it is on the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0). You don't need it to build the machine.
 
 > [!NOTE]
-> **Still being tidied:** `/Feeder/Modified 0816 Feeder` (a single STEP file of the feeder is being
-> added). File names ending in **xN** mean print N of that part.
+> File names ending in **xN** mean print N of that part.
 
 ### V2 Directory (outdated)
 * **/AxisSupport**: Supporting pieces for rolling the Y-axis along the X-axis
@@ -100,6 +99,7 @@ We utilize and build upon the work of the open-source community:
     * [Original 0816 Website](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder)
     * [0816 Low-Profile Worm Gear Feeder (pick and place)](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place#profileId-714997)
     * Our implementation references the original 0816 feeder with the low profile enhancements, modified to fit standard fastener hardware we had on hand `/V3-Active/Feeder`. Please follow their guides and documentation for additional information.
+    * **What's in the folder:** one STEP file with the parts we modified (`bigSide`, `LittleSide`, `tape spring lever`, `swiper`). The other printed parts are unchanged: download them from the remix on MakerWorld (link above). Purchased parts (servo, motor, inserts, fasteners) aren't modelled.
 
 ## Fabrication Guide
 * **Material (V3):** PLA unless stated otherwise; PETG for the upper and lower motor mounts. (V2: PETG for motor mounts, the Push Pull Feeder and structure.)

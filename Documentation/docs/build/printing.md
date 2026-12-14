@@ -77,9 +77,13 @@ are remixed from [PUG: Parametric Umbilical Gland](https://www.printables.com/mo
 ### Feeders
 | Folder | Notes |
 |---|---|
-| `Feeder/Modified 0816 Feeder/Prints/` (`bigSide`, `LittleSide`, `swiper`, `tape spring lever`) and the remix parts in `Feeder/Modified 0816 Feeder/` (`lever`, `link`, `spring`, `worm`, `0.7m-15T-6mm-gear`, `0.7m-16T-6mm-gear`, `backDoor`) | one set per feeder: see [Feeder Hardware](feeders.md). Licensed **CC BY-NC 4.0** (non-commercial) |
+| `Feeder/Modified 0816 Feeder/` (one STEP file): `bigSide`, `LittleSide`, `tape spring lever`, `swiper` | our modified parts: one of each per feeder |
+| From the [worm-gear remix on MakerWorld](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place): `0816-automatic-feeder-8mm`, `assembly_feeder_8mm v1`, `lever`, `link`, `spring`, `worm`, `0.7m-15T-6mm-gear`, `0.7m-16T-6mm-gear`, `backDoor` | unchanged parts, not in this repository: one of each per feeder |
 | `Feeder/Tape Alignment/LeftEndV2`, `RightEndV2`, `RibV4` | [reel holder](reel-holder.md): one left end, one right end, and one more rib than you have reels |
 | `Feeder/Manual Feeder/ManualFeederLeftV2`, `RightV2` | a hand-loaded track (no servo) |
+
+The feeder parts are licensed **CC BY-NC 4.0** (non-commercial). Settings and assembly:
+[Feeder Hardware](feeders.md).
 
 ### Electrical
 | Folder / file | Qty | Notes |
@@ -97,9 +101,6 @@ are remixed from [PUG: Parametric Umbilical Gland](https://www.printables.com/mo
 | `Electrical/Misc/TPU Foot x4` | 4 (optional) | print in **TPU**; one under each leg |
 
 The electronics guide is still being written: it will confirm where each part goes.
-
-!!! warning "Ongoing: still being added"
-    - **Modified 0816 feeder** (`CAD/V3-Active/Feeder/Modified 0816 Feeder/`): the parts are in; a single STEP file of the feeder is being added
 
 !!! tip "The camera datum must be flat and crisp"
     The cameras use the datum's white dots as their reference. Print it slowly with a fresh, flat
