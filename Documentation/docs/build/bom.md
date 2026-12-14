@@ -71,15 +71,18 @@ tested). The Micro-Latch terminals are small: use a crimper made for them.
 
 | Qty | Part | Pack | Price | Example source |
 |---|---|---|---|---|
-| 1 | Venturi vacuum generator **CV-10HS** with silencer (Rp 1/8 ports) | 1 | $9 | [Amazon](https://a.co/d/085N9sIh) |
-| 1 | Solenoid valve **3V210-08**, 2-position 3-way, **12 V DC**, 1/4 in NPT | 1 | | [Amazon](https://a.co/d/0agdVysP) |
+| 1 | Venturi vacuum generator **CV-10HS**, the version with **6 mm push-in connectors** and a silencer | 1 | $9 | [Amazon](https://a.co/d/085N9sIh) |
+| 1 | Solenoid valve **3V210-08** (Tailonz), 3/2 normally closed, **12 V DC** 4 W, 1/4 in NPT | 1 | | [Amazon](https://a.co/d/0agdVysP) |
 | 1 | Flow control valve **SCF-6**, push-to-connect, 6 mm | 6 | $10 / 6-pack | [Amazon](https://a.co/d/04JkQgdU) |
 | 1 roll | PU air tubing, 6 mm OD x 4 mm ID (with fittings) | 9 m | $10 | [Amazon](https://a.co/d/03n3w6PQ) |
-| | Push-to-connect fittings for 6 mm tube: **1/4 in NPT** (valve) and **1/8 BSP** (venturi) | | | came with the tubing; extras: [Amazon kit](https://a.co/d/02curJLS) |
+| 3 | Push-to-connect fittings, 6 mm x **1/4 in NPT** male (valve P and A, compressor outlet) | | | came with the tubing; extras: [Amazon kit](https://a.co/d/02curJLS) |
+| 1 | Muffler for the valve's R (exhaust) port (usually 1/8 in NPT; check your valve) | | | |
+| 1 | Flyback diode, 1N4007 or 1N5819, across the valve coil | | | |
+| | PTFE thread tape, for every NPT thread | | | |
 | 1 | Adapter from your compressor's quick coupler to 6 mm tube | | | depends on the compressor |
 
-The valve coil is **12 V**: set the Octopus FAN2 header's voltage jumper to 12 V (see
-[Electronics](electronics.md)). The NPT and BSP threads look alike but don't fit each other.
+The valve coil is **12 V**: set the Octopus FAN2 header's voltage jumper to 12 V. Plumbing and
+wiring are on the [Pneumatics](pneumatics.md) page.
 
 **Air compressor:** any compressor with a **tank** that delivers at least **about 70 psi** and
 **about 0.9 SCFM** (25 L/min). Compressors are rated in SCFM at 90 psi: check the label. Examples:
