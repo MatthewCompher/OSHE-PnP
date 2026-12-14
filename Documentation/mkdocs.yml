@@ -130,9 +130,18 @@ nav:
       - 6. Shutdown: operate/shutdown.md
   - Feeders:
       - feeders/index.md
+      - Building Feeders: feeders/build-feeders.md      
       - Loading Tape: feeders/loading-tape.md
       - Teaching a Feeder: feeders/teaching.md
       - Testing and Troubleshooting: feeders/troubleshooting.md
+  - Slicer:
+      - slicer/index.md
+      - The Window: slicer/window.md
+      - Excluding Parts and Heights: slicer/parts.md
+      - Alignment Pads: slicer/alignment.md
+      - Slice, Preview and Export: slicer/slice-export.md
+      - Problems and Troubleshooting: slicer/problems.md
+      - Command Line and Shortcuts: slicer/reference.md      
   - Guides:
       - Speed Settings: guides/speed.md
       - Nozzle Tips: guides/nozzle-tips.md
@@ -146,6 +155,7 @@ nav:
       - Acceptance Tests: testing/acceptance.md
       - Results: testing/results.md
       - Sample Images and Data: testing/samples.md
+      - Test PCB: testing/test-pcb.md      
   - Help:
       - Troubleshooting: help/troubleshooting.md
       - FAQ: help/faq.md
