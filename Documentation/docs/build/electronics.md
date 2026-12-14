@@ -8,16 +8,17 @@
 
 | Part | Role | Connects to |
 |---|---|---|
-| BTT Octopus Pro (STM32H723) | Klipper main MCU: steppers, valve, toolhead LEDs, fan | Pi (USB) |
+| BTT Octopus Pro V1.1 (STM32H723) | Klipper main MCU: steppers, valve, toolhead LEDs, fan | Pi (USB) |
 | 4 x TMC5160 drivers | Stepper drivers (SPI), sensorless homing, current limits | Octopus driver slots |
 | Arduino Uno R3 | Second Klipper MCU: **feeder servos**, up-camera ring, frame lights | Pi (USB) |
 | Raspberry Pi 4 (1 GB) | Host: MainsailOS, Klipper, Moonraker, cameras, pnpvision, touchscreen | USB to Octopus, Uno, both cameras, card reader hub |
-| 7" touchscreen | KlipperScreen | Pi (display + touch) |
+| 5" touchscreen (EastRising ER-TFTV050A3) | KlipperScreen | Pi (display + touch) |
 | Steppers | 2 x NEMA 17 (CoreXY), 1 x NEMA 17 (Z), 1 x NEMA 11 (rotation) | Octopus |
 | Down / up camera | Arducam 12MP USB / InnoMaker 720P USB | Pi |
 | Servos | one hobby servo per feeder | Uno signal pins, **separate 5 V supply** |
-| Solenoid valve | vacuum on/off | Octopus FAN1 |
+| Solenoid valve (TAILONZ 3V210-08, **12 V**) | vacuum on/off | Octopus **FAN2**, header jumper set to **12 V** |
 | 24 V supply, fuse | power for the Octopus | Octopus power input |
+| 5 V supply (Mean Well LRS-50-5) | feeder servos, Arduino, lights | servo 5 V rail, Uno, LED strips |
 
 ## Pin map
 
@@ -29,7 +30,7 @@ From `Software/Klipper/printer.cfg`, `pnp_feeders.cfg` and `LEDS.cfg`.
 | `stepper_y` | CoreXY motor, **rear right** | step PG0, dir PG1, en PF15, CS PD11 (MOTOR1) | 1.0 A, diag PG9 |
 | `stepper_z` | Z | step PF11, dir PG3, en PG5, CS PC6 | 0.5 A (homes at 0.8), diag PG10 |
 | `manual_stepper stepper_r` | nozzle rotation | step PG4, dir PC1, en PA2, CS PC7 | 0.5 A |
-| `output_pin valve` | solenoid valve | PD12 (FAN1) | off at power loss |
+| `output_pin valve` | solenoid valve | PD12 (FAN2) | off at power loss; FAN2 jumper on 12 V |
 | `fan` | electronics fan | PA8 (FAN0) | |
 | `neopixel leds` | toolhead: LED 1 status, LEDs 2-3 down light | PB10 | |
 | `neopixel up_light` | up-camera ring (6 LEDs) | `uno:PB3` (Uno D11) | |

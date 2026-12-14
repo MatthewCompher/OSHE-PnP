@@ -33,18 +33,19 @@ With every version of the machine, certain hardware features are not required fo
 * All components exported to `.step` and/or `.stl` and are viewable in any CAD software.
 
 ## V3 Directory
-Parts named **A** and **B** are mirror images: print one of each. Print settings and the full
-parts list are in the docs: [Print the Parts](../Documentation/docs/build/printing.md).
+Parts named **A** and **B** are mirror images: print one of each. Print settings, quantities and
+the full parts list are in the docs: [Print the Parts](../Documentation/docs/build/printing.md);
+step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame/index.md).
 
-* **/Framing**: legs (`Frame Leg Bottom A/B`, `Middle`, `Spacer`), 4040 spacers (one with the logo), and the CoreXY corners
+* **/Framing**: legs (`Frame Leg Bottom A/B`, `Middle`, `Spacer`), 4040 spacers (an optional logo version), and the CoreXY corners
     * `TOP motor A` / `TOP motor B`: the two **back** corners with the motors (frame, upper and lower motor mounts)
     * `TOP idler A` / `TOP idler B`: the two **front** corners (upper and lower idlers, tensioner and its mount)
-* **/X-Axis**: X carriage (`UpperA/B`, `LowerA/B`) and `RailSpacer`
+* **/X-Axis**: the two CoreXY joints (`UpperA` + `LowerA` right, `UpperB` + `LowerB` left) and `RailSpacer` (optional rail alignment strips)
 * **/Staging**: the plate and everything on it
-    * `/Plate/Four Quarters` (tiles LL, LR, UL, UR) **or** `/Plate/Two Halves` (for a large printer; the "Camera" half has the up-camera opening), `/Plate/Acrylic` (panel + DXF for laser cutting), `/Plate/OPTIONAL Spacers`
-    * `/Brackets`: plate brackets
-    * `/Mounts`: `PCB Mount Static` + `PCB Mount Dynamic`, the camera datum (`CameraDatum.3mf` multi-colour, or the `CameraDatum NO AMS` parts), and `/Up Camera Mount` (camera mount, LED light plate, diffuser)
-* **/Feeder**: `/Tape Alignment` (tape guide ends and rib for the 0816-style feeder), `/Manual Feeder` (hand-loaded track)
+    * `/Plate/Four Quarters` (tiles LL, LR, UL, UR) **or** `/Plate/Two Halves` (for a large printer; the "Camera" half has the up-camera opening), `/Plate/OPTIONAL Acrylic` (CNC-cut cover panel + DXF), `/Plate/Spacers` (needed when you skip the acrylic)
+    * `/Brackets`: `PlateBracket` (adjustable height) and `Double M3 Bracket 20mm`
+    * `/Mounts`: `PCB Mount Static` + `PCB Mount Dynamic`, the camera datum (`CameraDatum.3mf` multi-colour, or the `CameraDatum NO AMS` parts), the reject bin (`DiscardBinV3`), and `/Up Camera Mount` (camera mount, LED light plate, diffuser)
+* **/Feeder**: `/Modified 0816 Feeder` (the servo feeder), `/Tape Alignment` (the [reel holder](../Documentation/docs/build/reel-holder.md): end pieces and ribs), `/Manual Feeder` (hand-loaded track)
 * **/Electrical**: `/HMI` touchscreen frame, arm and end mount
 
 > [!WARNING]
@@ -97,9 +98,8 @@ We utilize and build upon the work of the open-source community:
     * [0816 Low-Profile Worm Gear Feeder (pick and place)](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place#profileId-714997)
     * Our implementation references the original 0816 feeder with the low profile enhancements, modified to fit standard fastener hardware we had on hand `/V3-Active/Feeder`. Please follow their guides and documentation for additional information.
 
-## Fabrication Guide **(WIP)**
-* **Material:** PETG (Motor mounts, Push Pull Feeder, Structural), PLA (Toolhead, PCB Clamping, Enclosures)
-*Our Pick and Place structures can be printed in either PETG or PLA, but PETG is preferred*
+## Fabrication Guide
+* **Material (V3):** PLA unless stated otherwise; PETG for the upper and lower motor mounts. (V2: PETG for motor mounts, the Push Pull Feeder and structure.)
 * **Minimal Settings:** 0.2mm layer height, 2+ perimeters, 12% Gyroid infill, tree supports recommended
 *The Push Pull Feeder is recommended by Mark Maker to be printed with more specific settings. See the attributed repository for more information.*
 * **Hardware:** Our components were printed and verified across the **Bambu Lab A1**, **Prusa Core 1**, and **Voron 2.4** platforms with their respective slicers.

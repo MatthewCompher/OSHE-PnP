@@ -32,8 +32,8 @@ Z homes at the top, so Z = 0 is the top and a larger Z is lower. Everything in t
 that convention.
 
 **What does it cost?**
-Much less than a commercial machine, especially with a donor Ender 3. The V3 BOM with prices is
-being written.
+Much less than a commercial machine, especially with a donor Ender 3: the parts the team bought
+came to about $430, plus an air compressor (about $130). See the [Bill of Materials](../build/bom.md).
 
 **Can I change it?**
 Yes, please: see [Contributing and License](../project/contributing.md).

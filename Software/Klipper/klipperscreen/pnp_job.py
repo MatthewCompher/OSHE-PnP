@@ -177,7 +177,7 @@ class Panel(ScreenPanel):
         return box
 
     def _row_height(self):
-        """One list row: about 3 lines of KlipperScreen's font (fits ~5 rows on the 7 inch screen)."""
+        """One list row: about 3 lines of KlipperScreen's font (fits ~5 rows on the 5 inch screen)."""
         try:
             return int(self._gtk.font_size * 3.2)
         except (AttributeError, TypeError, ValueError):

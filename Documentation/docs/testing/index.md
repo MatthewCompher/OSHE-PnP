@@ -2,6 +2,7 @@
 
 How we showed the machine meets its specification, and how you can repeat it.
 
+- [Test PCB](test-pcb.md): the board every test and demo runs on, and its jobs.
 - [Acceptance Tests](acceptance.md): each requirement, the test, the conditions and the pass
   criterion.
 - [Results](results.md): the numbers and plots from the final runs (2026-11-18).

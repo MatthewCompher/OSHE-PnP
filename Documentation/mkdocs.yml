@@ -102,11 +102,18 @@ nav:
       - build/index.md
       - 1. Print the Parts: build/printing.md
       - 2. Take Apart the Ender 3: build/teardown.md
-      - 3. Frame and Motion: build/mechanical.md
+      - 3. Frame and Motion:
+          - build/frame/index.md
+          - 3.1 Idler Side: build/frame/idler-side.md
+          - 3.2 Motor Side: build/frame/motor-side.md
+          - 3.3 CoreXY Gantry: build/frame/gantry.md
+          - 3.4 Staging Plate: build/frame/staging-plate.md
+          - 3.5 Put It Together: build/frame/final-assembly.md
       - 4. Electronics and Wiring: build/electronics.md
       - 5. Pneumatics: build/pneumatics.md
       - 6. Feeder Hardware: build/feeders.md
       - 7. Reel Holder: build/reel-holder.md
+      - Bill of Materials: build/bom.md
   - Software Setup:
       - software/index.md
       - 1. Install from Scratch: software/install.md
@@ -130,9 +137,18 @@ nav:
       - 6. Shutdown: operate/shutdown.md
   - Feeders:
       - feeders/index.md
+      - Building Feeders: feeders/build-feeders.md      
       - Loading Tape: feeders/loading-tape.md
       - Teaching a Feeder: feeders/teaching.md
       - Testing and Troubleshooting: feeders/troubleshooting.md
+  - Slicer:
+      - slicer/index.md
+      - The Window: slicer/window.md
+      - Excluding Parts and Heights: slicer/parts.md
+      - Alignment Pads: slicer/alignment.md
+      - Slice, Preview and Export: slicer/slice-export.md
+      - Problems and Troubleshooting: slicer/problems.md
+      - Command Line and Shortcuts: slicer/reference.md      
   - Guides:
       - Speed Settings: guides/speed.md
       - Nozzle Tips: guides/nozzle-tips.md
@@ -146,6 +162,7 @@ nav:
       - Acceptance Tests: testing/acceptance.md
       - Results: testing/results.md
       - Sample Images and Data: testing/samples.md
+      - Test PCB: testing/test-pcb.md      
   - Help:
       - Troubleshooting: help/troubleshooting.md
       - FAQ: help/faq.md
