@@ -45,7 +45,7 @@ Everything is open source: start from [oshe.io](https://oshe.io) or go straight 
 
 | What | Repository folder |
 |---|---|
-| CAD (STEP, STL, 3MF) | `CAD/V3-Active/` (Framing, X-Axis, Staging, Feeder, Electrical); the reel holder is in `Feeder/Tape Alignment` |
+| CAD (STEP, STL, 3MF) | `CAD/V3-Active/` (Framing, CoreXY Gantry, Toolhead, Staging, Feeder, Electrical; the whole machine in Master Assembly); the reel holder is in `Feeder/Tape Alignment` |
 | Bill of materials | [Bill of Materials](bom.md) (V1/V2: `BOMs/Legacy/`) |
 | Klipper configuration | `Software/Klipper/` |
 | Machine software | `Software/pnpvision/` |

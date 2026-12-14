@@ -34,8 +34,9 @@ projects and how to get involved: [oshe.io](https://oshe.io).
 
 | What | License |
 |---|---|
-| Hardware (CAD, BOM) | **CERN-OHL-S v2** (`LICENSE-HARDWARE`), except the tape feeder |
+| Hardware (CAD, BOM) | **CERN-OHL-S v2** (`LICENSE-HARDWARE`), except the tape feeder and the PUG cable mounts |
 | Tape feeder (`CAD/V3-Active/Feeder/Modified 0816 Feeder/`) | **CC BY-NC 4.0**: non-commercial only (see below) |
+| PUG cable mounts (`Toolhead/PUG Mount 1, 2`, `Electrical/Misc/Frame PUG 1, 2`) | **GPL-3.0** (`LICENSE-SOFTWARE`), from the original PUG design |
 | Software | **GPL-3.0** (`LICENSE-SOFTWARE`) |
 | Documentation and media | **CC BY-SA 4.0** |
 
@@ -56,6 +57,7 @@ under the same licenses.
 |---|---|---|
 | Toolhead design basis | LumenPnP by Opulo | see Opulo's LumenPnP repository (compatibility with CERN-OHL-S being checked) |
 | Feeder | [0816 SMT feeder by mgrl](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder), via the [low-profile worm-gear remix](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place) by [Hermida](https://makerworld.com/en/@ihermida) on MakerWorld, modified by us | **CC BY-NC 4.0** (non-commercial), the licence of both the original and the remix; our modifications use the same licence |
+| Wiring harness ends (PUG mounts) | remixed from [PUG: Parametric Umbilical Gland](https://www.printables.com/model/378567-pug-parametric-umbilical-gland) on Printables | **GPL-3.0**; our remixes use the same licence |
 | CoreXY layout | inspired by Voron 2.3 (no parts copied) | GPL-3.0 |
 | Firmware and host | Klipper, Moonraker, Mainsail, KlipperScreen, crowsnest | GPL-3.0 |
 | Light effects | klipper-led_effect | GPL-3.0 |
