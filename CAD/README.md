@@ -4,7 +4,7 @@
 
 ![The assembled V3, front view](../Documentation/docs/assets/lab.jpg)
 
-*The assembled V3, front view. (A V3 render will join this once `PnP_Full_Assembly_V3.step` is added.)*
+*The assembled V3, front view. The full CAD model is in `/V3-Active/Master Assembly`.*
 
 </div>
 
@@ -40,19 +40,18 @@ step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame
 * **/Framing**: legs (`Frame Leg Bottom A/B`, `Middle`, `Spacer`), 4040 spacers (an optional logo version), and the CoreXY corners
     * `TOP motor A` / `TOP motor B`: the two **back** corners with the motors (frame, upper and lower motor mounts)
     * `TOP idler A` / `TOP idler B`: the two **front** corners (upper and lower idlers, tensioner and its mount)
-* **/X-Axis**: the two CoreXY joints (`UpperA` + `LowerA` right, `UpperB` + `LowerB` left) and `RailSpacer` (optional rail alignment strips)
+* **/CoreXY Gantry**: the two XY joints (`UpperA` + `LowerA` right, `UpperB` + `LowerB` left) and `RailSpacer` (optional rail alignment strips)
+* **/Toolhead**: the LumenPnP-based toolhead as built (main body, block, motor block, belt clamps and tensioner, LED mounts, cable mounts, logo plate)
 * **/Staging**: the plate and everything on it
     * `/Plate/Four Quarters` (tiles LL, LR, UL, UR) **or** `/Plate/Two Halves` (for a large printer; the "Camera" half has the up-camera opening), `/Plate/OPTIONAL Acrylic` (CNC-cut cover panel + DXF), `/Plate/Spacers` (needed when you skip the acrylic)
     * `/Brackets`: `PlateBracket` (adjustable height) and `Double M3 Bracket 20mm`
     * `/Mounts`: `PCB Mount Static` + `PCB Mount Dynamic`, the camera datum (`CameraDatum.3mf` multi-colour, or the `CameraDatum NO AMS` parts), the reject bin (`DiscardBinV3`), and `/Up Camera Mount` (camera mount, LED light plate, diffuser)
 * **/Feeder**: `/Modified 0816 Feeder` (the servo feeder), `/Tape Alignment` (the [reel holder](../Documentation/docs/build/reel-holder.md): end pieces and ribs), `/Manual Feeder` (hand-loaded track)
-* **/Electrical**: `/HMI` touchscreen frame, arm and end mount
+* **/Electrical**: `/HMI` touchscreen frame, arm and end mount; `/Electronic Mounts` (24 V and 5 V supply, Arduino and control board mounts); `/Electronic Panels` (electronics base, cap and LED panels, back panels, clips); `/Misc` (frame parts and the optional TPU feet)
+* **/Master Assembly**: the whole machine as `F2026 Assembly.zip` (the STEP file, zipped from ~96 MB to ~15 MB; unzip, then open in any CAD program). The editable Fusion 360 archive (`F2026 Assembly.f3z`, ~118 MB) is too big for the repository: download it from the project's [GitHub Releases](https://github.com/OSHE-Github/OSHE-PnP/releases).
 
-> [!WARNING]
-> **Still being added (Ongoing):** `/Toolhead` (the LumenPnP-based CP40 head as built),
-> `/Feeder/Modified 0816 Feeder` (the modified servo feeder body), `/Electrical/Electrical Mounts` (the
-> brackets for the electronics), and `PnP_Full_Assembly_V3.step` (**master file**). Native CAD
-> files (Fusion 360 / SolidWorks / Onshape) are also to come.
+> [!NOTE]
+> File names ending in **xN** mean print N of that part.
 
 ### V2 Directory (outdated)
 * **/AxisSupport**: Supporting pieces for rolling the Y-axis along the X-axis
@@ -88,6 +87,8 @@ step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame
 
 ## Hardware Attribution
 We utilize and build upon the work of the open-source community:
+* **PUG (Parametric Umbilical Gland):** the harness end mounts (`/V3-Active/Toolhead/PUG Mount 1, 2` and `/V3-Active/Electrical/Misc/Frame PUG 1, 2`) are remixed from [PUG: Parametric Umbilical Gland](https://www.printables.com/model/378567-pug-parametric-umbilical-gland) on Printables. A PUG grips each end of the toolhead wiring harness for strain relief and a little springiness.
+    * **Licence: GPL-3.0** (the original's licence; full text in `LICENSE-SOFTWARE`). These four files are an exception to CERN-OHL-S.
 * **Push-Pull Feeder:** Designed by **Mark Maker**.
     * [Push-Pull Feeder Repository](https://github.com/markmaker/PushPullFeeder)
     * Our implementation includes optimization for use with 4040 v-slotted aluminum extrusion (commonly found on Ender 3), found in `/V2-Legacy/PushPullFeeder`.
@@ -98,6 +99,7 @@ We utilize and build upon the work of the open-source community:
     * [Original 0816 Website](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder)
     * [0816 Low-Profile Worm Gear Feeder (pick and place)](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place#profileId-714997)
     * Our implementation references the original 0816 feeder with the low profile enhancements, modified to fit standard fastener hardware we had on hand `/V3-Active/Feeder`. Please follow their guides and documentation for additional information.
+    * **What's in the folder:** one STEP file with the parts we modified (`bigSide`, `LittleSide`, `tape spring lever`, `swiper`). The other printed parts are unchanged: download them from the remix on MakerWorld (link above). Purchased parts (servo, motor, inserts, fasteners) aren't modelled.
 
 ## Fabrication Guide
 * **Material (V3):** PLA unless stated otherwise; PETG for the upper and lower motor mounts. (V2: PETG for motor mounts, the Push Pull Feeder and structure.)

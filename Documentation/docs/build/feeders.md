@@ -35,6 +35,16 @@ a **separate 5 V supply** with a +/− rail that powers every servo and peel mot
 
 ## Print
 
+The parts come from two places ([print list](printing.md#feeders)):
+
+- **Our modified parts** (`bigSide`, `LittleSide`, `tape spring lever`, `swiper`) are one STEP file
+  in `CAD/V3-Active/Feeder/Modified 0816 Feeder/`. Most slicers (Bambu Studio, OrcaSlicer,
+  PrusaSlicer) open STEP files directly.
+- **All the other printed parts are unchanged:** download them from the
+  [worm-gear remix on MakerWorld](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place).
+
+Purchased parts (servo, peel motor, limit switch, inserts and fasteners) aren't modelled.
+
 The feeder parts were printed in PLA at 0.2 mm layers, 15 % infill, 3 walls and tree supports.
 The remix's own 3MF puts some parts on PETG and TPU plates: print those parts in the material its
 plates specify. Install the heat-set inserts with a soldering iron before assembly.
@@ -83,9 +93,5 @@ little side closes it like a cover.
 3. [Teach the pick spot](../feeders/teaching.md).
 
 The servo settings, macros and slot table are in [Feeders](../feeders/index.md).
-
-!!! warning "Ongoing"
-    The modified feeder CAD is being cleaned up into one STEP file (each part as a separate body)
-    next to the STLs.
 
 Next: the [reel holder](reel-holder.md).

@@ -19,12 +19,15 @@ them, with credit, but **not for commercial purposes**.
   <https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place>,
   licensed CC BY-NC 4.0.
 - **Modifications:** the OSHE Pick and Place team (Michigan Technological University, Open Source
-  Hardware Enterprise, <https://oshe.io>), Fall 2026: changed to fit standard fasteners and
-  fitted with a servo for Klipper control. Our modifications are released under the same
+  Hardware Enterprise, <https://oshe.io>), Fall 2026: changed to fit standard fasteners and set
+  up for Klipper control. Our modifications are released under the same
   CC BY-NC 4.0 licence.
 
-## Third-party models in this folder
+## What's in this folder
 
-Some files here are reference models made by others and are not covered by the licence above:
-the MG90S servo model in `Servo/` and the McMaster-Carr 94180A331 heat-set insert model. They are
-included only to show how the parts fit; their own terms apply.
+One STEP file with the parts we modified: `bigSide`, `LittleSide`, `tape spring lever` and
+`swiper`. The other printed parts are unchanged from the remix: download them from
+<https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place>.
+
+Purchased parts (servo, peel motor, limit switch, heat-set inserts, fasteners) are not modelled
+here.
