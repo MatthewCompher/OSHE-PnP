@@ -1,24 +1,18 @@
-# Start Here: State of the Machine (December 2026)
+# Start Here
 
 This page is for whoever picks the machine up next. It says what works, what state the machine
-is in, what is broken and what is known about it, and what to do first. It was written on
-2026-12-12, a few days before the final Fall 2026 demo (Wednesday 2026-12-16), so details such as
-which tape is in which feeder may have changed since: check the dated sections against the
-machine. Where this page disagrees with an older page in these docs, this page is newer.
+is in, what is broken and what is known about it, and what to do first. Details such as which
+tape is in which feeder change: check the dated sections against the machine. Where this page
+disagrees with an older page in these docs, this page is newer.
 
-!!! note "To the Fall 2026 team: update after the demo"
-    After Wednesday's demo, update [Machine state](#machine-state-2026-12-12-before-the-demo)
-    (tapes, tip, taught feeders) and add the demo result, so this page matches the machine that
-    gets handed over.
-
-!!! tip "Status in one paragraph"
+!!! tip "Status"
     The machine works: it aligns a board from its own pads, picks from tape feeders, checks
     every part with the up camera and places it, run from the touchscreen. It reached the
     acceptance targets in November ([Results](testing/results.md)). Two problems are open, both
     on the feeder side: **the cameras sometimes disconnect from the Pi while feeder F1 is
     working**, and **0402 parts don't feed reliably**. 0402s have been placed (with the N045 tip),
     but the feeders can't present them reliably. Feeders F2 and F3 with 0805 / 0603 parts on the
-    N08 tip work, and a ready-made demo job uses only those two.
+    N08 tip work.
 
 ## What works
 
@@ -35,18 +29,14 @@ machine. Where this page disagrees with an older page in these docs, this page i
 | Feeder F1 with 0805 | picks fine (17 / 17), but see [camera drops](#1-cameras-disconnect-while-f1-is-working) |
 | 0402 parts | placed on a board with the N045 tip (Dec 11); feeding them is not reliable: see [0402](#2-0402-placing-works-feeding-isnt-reliable) |
 
-## Machine state (2026-12-12, before the demo)
-
-The plan for the demo is **F2 = 0805, F3 = 0603, N08 tip, F1 unused**
-([Run the demo](#run-the-demo)). Unless this table has been updated since, expect the machine to
-be in that state after 2026-12-16 rather than the one below.
+## Machine state (2026-12-14)
 
 | | |
 |---|---|
-| **F1** (slot 1, Uno D3) | 0805 ferrite beads (Murata BLM21A12), taught with the N08 tip |
-| **F2** (slot 2, Uno D6) | 0402 capacitors, taught with the N045 tip, 2 pockets per stroke (pocket 2 may be slightly off) |
+| **F1** (slot 1, Uno D3) | unused (its 0805 tape moved to F2) |
+| **F2** (slot 2, Uno D6) | 0805 ferrite beads (Murata BLM21A12), moved from F1 on 2026-12-14; teach it for 0805 with the N08 tip after the swap ([Changing the tape](feeders/loading-tape.md#changing-the-tape)) |
 | **F3** (slot 3, Uno D5) | 0603 resistors, taught with the N08 tip |
-| Nozzle tip | **N045** (left on after the 0402 test). 0603 and 0805 use **N08** |
+| Nozzle tip | **N08** (0603 and 0805). 0402 uses **N045** |
 | Feeder strokes | all plain, 400 ms out / 400 ms back (S-curve turned off in `pnp_feeders.cfg`) |
 | USB | both cameras in the Pi's black (USB 2) ports; Uno and Octopus in the blue (USB 3) ports; no hub |
 | Board | the test board on the plate was emptied |
@@ -61,26 +51,14 @@ connection sharing). Its pnpvision files were copied over with `scp`, so `git st
 modified files. To update it from GitHub:
 `git checkout -- Software/pnpvision/pnpvision && git pull` (keep `config.toml` and `calibration/`).
 
-## Run the demo
+## Running the machine
 
-The planned demo places 20 × 0805 from F2 and 23 × 0603 from F3, about 5 - 6 minutes:
-`Software/pnpvision/jobs/Test PCB-top-demo.job.json`.
-The job names its feeders (F2, F3) on purpose: without that, the runner takes the first feeder
-from the left with the right package, which is F1.
+Normal operation is in [Running Jobs](operate/index.md): start-up, making a job from KiCad,
+loading it, aligning the board and running it from the touchscreen. To put a different part in a
+feeder, see [Changing the tape](feeders/loading-tape.md#changing-the-tape).
 
-If F2 already holds the 0805 tape and is taught for it (the state after the demo), start at
-step 4.
-
-1. Move the **0805 tape from F1 to F2** (the 0402 tape comes out).
-2. Put the **N08** tip on: `tip N08 --current`, then **Vision home**.
-3. Re-teach F2 for 0805: feed once (`FEEDER_TOGGLE SLOT=2`), jog the nozzle onto the part
-   (start at X56.2 Y23.65, the part top is near Z33.0), then
-   `teach-feeder F2 --servo 2 --package R_0805_2012Metric`
-   ([Teaching a Feeder](feeders/teaching.md)). This replaces F2's 0402 setup.
-4. Check: `feeder-cycle F2 --n 5` and `feeder-cycle F3 --n 5`.
-5. Copy the job to the Pi's `jobs/` folder, run `make-launchers`, put an empty board on the plate,
-   then `align-board "jobs/Test PCB-top-demo.job.json" --rot 90`.
-6. Run it from the touchscreen Job page.
+A job only picks from feeders taught with the package it needs. If two feeders hold the same
+package, the runner takes the first one from the left unless the job names its feeders.
 
 All `pnpvision` commands run on the Pi from `~/OSHE-PnP/Software/pnpvision` as
 `~/venv-pnp/bin/python -m pnpvision <command>` ([pnpvision Commands](guides/commands.md)).
@@ -170,11 +148,12 @@ getting the parts presented reliably:
 ## When you pick the machine up
 
 1. Read [Safety](overview/safety.md) and [How It Works](overview/index.md).
-2. Compare the machine with [Machine state](#machine-state-2026-12-12-before-the-demo): which tape is in which
+2. Compare the machine with [Machine state](#machine-state-2026-12-14): which tape is in which
    feeder, which tip is on. Power on, then check the up camera's exposure lock (above).
 3. **Vision home**, then run the [Recovery Check](calibration/recovery.md) if anything was moved.
 4. Keep a terminal with `sudo dmesg -w | grep -i -E "disconnect|uvc"` open whenever feeders run.
-5. Run the [demo](#run-the-demo) to see everything working before changing anything.
+5. Run a short job from the touchscreen to check everything works before changing anything:
+   `jobs/Test PCB-top-demo.job.json` uses only F2 (0805) and F3 (0603).
 
 Use PowerShell `ssh pnp@192.168.137.50` plus `tmux` for long commands (the Pi has 1 GB of
 memory; VS Code Remote-SSH and big installs can freeze it).
@@ -188,7 +167,7 @@ memory; VS Code Remote-SSH and big installs can freeze it).
 | Jobs | `Software/pnpvision/jobs/` (`Test PCB-top.job.json` = all 92 parts) |
 | KiCad -> job file | `Software/Slicer/` (pnpslice) |
 | Setup steps per machine | `Software/pnpvision/SETUP_CHECKLIST.md` |
-| Feeder CAD (Matthew's design) | `CAD/V3-Active/Feeder/Matthews 0816 Feeder/` |
+| Feeder CAD | `CAD/V3-Active/Feeder/Modified 0816 Feeder/` |
 
 ## Suggested next steps
 
@@ -198,4 +177,4 @@ memory; VS Code Remote-SSH and big installs can freeze it).
    0402 again in F2.
 3. Feed while the head travels instead of waiting at the pick spot (faster cycles).
 4. Make the flip check a per-feeder setting (it is per package now).
-5. Finish the V3 BOM, wiring diagram and build guide ([Roadmap](project/roadmap.md)).
+5. Finish the wiring diagram and the toolhead and belt guides ([Roadmap](project/roadmap.md)).

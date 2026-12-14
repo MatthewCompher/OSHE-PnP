@@ -92,21 +92,35 @@ extra:
 
 nav:
   - Home: index.md
-  - Start Here (Dec 2026): start-here.md
   - Get to Know It:
+      - Start Here: start-here.md
       - How It Works: overview/index.md
       - Specifications: overview/specs.md
       - Safety: overview/safety.md
       - Known Limitations: overview/limitations.md
+      - Project:
+          - project/index.md
+          - History (V1, V2): project/history.md
+          - Design Rationale: project/rationale.md
+          - Roadmap: project/roadmap.md
+          - Contributing and License: project/contributing.md
+          - Revision History: project/revisions.md
   - Build:
       - build/index.md
       - 1. Print the Parts: build/printing.md
       - 2. Take Apart the Ender 3: build/teardown.md
-      - 3. Frame and Motion: build/mechanical.md
+      - 3. Frame and Motion:
+          - build/frame/index.md
+          - 3.1 Idler Side: build/frame/idler-side.md
+          - 3.2 Motor Side: build/frame/motor-side.md
+          - 3.3 CoreXY Gantry: build/frame/gantry.md
+          - 3.4 Staging Plate: build/frame/staging-plate.md
+          - 3.5 Put It Together: build/frame/final-assembly.md
       - 4. Electronics and Wiring: build/electronics.md
       - 5. Pneumatics: build/pneumatics.md
       - 6. Feeder Hardware: build/feeders.md
       - 7. Reel Holder: build/reel-holder.md
+      - Bill of Materials: build/bom.md
   - Software Setup:
       - software/index.md
       - 1. Install from Scratch: software/install.md
@@ -124,24 +138,24 @@ nav:
       - operate/index.md
       - 1. Daily Startup: operate/startup.md
       - 2. Make a Job: operate/make-a-job.md
+      - Slicer (pnpslice):
+          - slicer/index.md
+          - The Window: slicer/window.md
+          - Excluding Parts and Heights: slicer/parts.md
+          - Alignment Pads: slicer/alignment.md
+          - Slice, Preview and Export: slicer/slice-export.md
+          - Problems and Troubleshooting: slicer/problems.md
+          - Command Line and Shortcuts: slicer/reference.md
       - 3. Load Jobs from SD / USB: operate/load-jobs.md
       - 4. Run a Job: operate/run-a-job.md
       - 5. After the Job: operate/after-the-job.md
       - 6. Shutdown: operate/shutdown.md
   - Feeders:
       - feeders/index.md
-      - Building Feeders: feeders/build-feeders.md      
+      - Building Feeders: feeders/build-feeders.md
       - Loading Tape: feeders/loading-tape.md
       - Teaching a Feeder: feeders/teaching.md
       - Testing and Troubleshooting: feeders/troubleshooting.md
-  - Slicer:
-      - slicer/index.md
-      - The Window: slicer/window.md
-      - Excluding Parts and Heights: slicer/parts.md
-      - Alignment Pads: slicer/alignment.md
-      - Slice, Preview and Export: slicer/slice-export.md
-      - Problems and Troubleshooting: slicer/problems.md
-      - Command Line and Shortcuts: slicer/reference.md      
   - Guides:
       - Speed Settings: guides/speed.md
       - Nozzle Tips: guides/nozzle-tips.md
@@ -155,14 +169,7 @@ nav:
       - Acceptance Tests: testing/acceptance.md
       - Results: testing/results.md
       - Sample Images and Data: testing/samples.md
-      - Test PCB: testing/test-pcb.md      
+      - Test PCB: testing/test-pcb.md
   - Help:
       - Troubleshooting: help/troubleshooting.md
       - FAQ: help/faq.md
-  - Project:
-      - project/index.md
-      - History (V1, V2): project/history.md
-      - Design Rationale: project/rationale.md
-      - Roadmap: project/roadmap.md
-      - Contributing and License: project/contributing.md
-      - Revision History: project/revisions.md

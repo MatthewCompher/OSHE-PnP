@@ -7,7 +7,7 @@ All files are STEP; open them in your slicer (or any CAD program) and export wha
 
 | Setting | Value |
 |---|---|
-| Material | PETG for structural parts and motor/idler mounts; PLA is fine for enclosures and light parts |
+| Material | **PLA** unless a part says otherwise. **PETG** for the upper and lower motor mounts |
 | Layer height | 0.2 mm |
 | Walls | 2 or more |
 | Infill | 12 % gyroid |
@@ -16,35 +16,38 @@ All files are STEP; open them in your slicer (or any CAD program) and export wha
 
 ## Parts by folder
 
-Parts named **A** and **B** are mirror images: print one of each (for example one motor corner
-for each back corner).
+Parts named **A** and **B** are mirror images: print one of each. Quantities are for one machine.
 
 ### Framing
 | Folder / file | Qty | Notes |
 |---|---|---|
-| `Framing/Frame Leg Bottom A`, `Bottom B` | per leg | legs, mirror pair |
-| `Framing/Frame Leg Middle`, `Frame Leg Spacer` | per leg | |
-| `Framing/Framing 4040 Spacer`, `... Spacer Logo` | | one with the OSHE logo for the front |
-| `Framing/TOP motor A` and `B` | 1 set each | `Top Motor Frame`, `Upper Motor mount`, `Lower Motor mount`: the two back corners with the motors |
-| `Framing/TOP idler A` and `B` | 1 set each | `Upper Idler`, `Lower Idler`, `Top Tensioner Mount`, `Tensioner`: the two front corners |
+| `Framing/Frame Leg Bottom A`, `Frame Leg Bottom B` | 2 each | one A and one B per side |
+| `Framing/Frame Leg Middle` | 4 | one per leg |
+| `Framing/Frame Leg Spacer` | 4 | one per leg |
+| `Framing/Framing 4040 Spacer` | 4 | optionally make one of them `Framing 4040 Spacer Logo` (cosmetic): front left, on the B idler leg |
+| `Framing/TOP idler A`, `TOP idler B` | 1 set each | `Top Tensioner Mount`, `Upper Idler`, `Lower Idler`, `Tensioner`: the two **front** corners |
+| `Framing/TOP motor A`, `TOP motor B` | 1 set each | `Top Motor Frame`, plus `Upper Motor mount` and `Lower Motor mount` in **PETG**: the two **back** corners |
 
-### X axis
-| File | Notes |
-|---|---|
-| `X-Axis/UpperA`, `UpperB`, `LowerA`, `LowerB` | X carriage parts, mirror pairs |
-| `X-Axis/RailSpacer` | |
+### X axis (CoreXY joints)
+| File | Qty | Notes |
+|---|---|---|
+| `X-Axis/UpperA`, `LowerA` | 1 each | right XY joint |
+| `X-Axis/UpperB`, `LowerB` | 1 each | left XY joint |
+| `X-Axis/RailSpacer` | 8 (optional) | 4 under each MGN9 rail; they sit in the V-slot and help line the rail up |
 
 ### Staging plate
-| Folder / file | Notes |
-|---|---|
-| `Staging/Plate/Four Quarters/Tile LL, LR, UL, UR` | the plate in four printable quarters, **or** |
-| `Staging/Plate/Two Halves/Tiling Staging Plate Model` + `... Model Camera` | the plate in two halves (for a large printer); the "Camera" half has the up-camera opening |
-| `Staging/Plate/Acrylic/Acrylic Panel` (+ `Acrylic 2D.dxf` for laser cutting) | acrylic panel, cut instead of printed |
-| `Staging/Plate/OPTIONAL Spacers` | only if your plate needs raising |
-| `Staging/Brackets/PlateBracket`, `Double M3 Bracket 20mm` | hold the plate on the frame |
-| `Staging/Mounts/PCB Mount Static`, `PCB Mount Dynamic` | one each: fixed and adjustable board mounts |
-| `Staging/Mounts/CameraDatum.3mf` | multi-color datum, **or** the `CameraDatum NO AMS` parts (`MainBody`, `4mmGrid`, `Dot`) printed separately |
-| `Staging/Mounts/Up Camera Mount/CameraMount`, `LightPlate`, `LightDiffuser` | up camera and its LED ring under the plate |
+| Folder / file | Qty | Notes |
+|---|---|---|
+| `Staging/Plate/Four Quarters/Tile LL, LR, UL, UR` | 1 each | the plate in four quarters (smaller printers), **or** |
+| `Staging/Plate/Two Halves/Tiling Staging Plate Model`, `... Model Camera` | 1 each | the plate in two halves (larger printers); the "Camera" half has the up-camera opening |
+| `Staging/Plate/Spacers/Staging Plate Spacer` | 2 | needed when you **skip the acrylic** panel |
+| `Staging/Plate/OPTIONAL Acrylic/Acrylic Panel` (+ `Acrylic 2D.dxf`) | 1 (optional) | cut on a CNC, not printed: a dust and electronics cover between the extrusion and the plate |
+| `Staging/Brackets/PlateBracket` | 4 | adjustable-height plate brackets |
+| `Staging/Brackets/Double M3 Bracket 20mm` | 4 | one on each end of the two plate extrusions |
+| `Staging/Mounts/PCB Mount Static`, `PCB Mount Dynamic` | 2 static, 1 dynamic (at least) | board mounts |
+| `Staging/Mounts/CameraDatum.3mf` | 1 | multi-colour datum, **or** the `CameraDatum NO AMS` parts (`MainBody`, `4mmGrid`, `Dot`) printed separately |
+| `Staging/Mounts/DiscardBinV3` | 1 | reject bin |
+| `Staging/Mounts/Up Camera Mount/CameraMount`, `LightPlate`, `LightDiffuser` | 1 each | up camera and its LED ring under the plate; print the diffuser in a **translucent** material |
 
 ### Feeders
 | Folder | Notes |
@@ -53,16 +56,19 @@ for each back corner).
 | `Feeder/Manual Feeder/ManualFeederLeftV2`, `RightV2` | a hand-loaded track (no servo) |
 
 ### Electrical
-| Folder | Notes |
-|---|---|
-| `Electrical/HMI/Frame`, `Arm`, `FrameEnd` | touchscreen mount |
+| Folder | Qty | Notes |
+|---|---|---|
+| `Electrical/HMI/Frame`, `FrameEnd`, `Arm` | 1 each | touchscreen and Raspberry Pi shell |
+
+!!! note "Coming"
+    Optional **TPU feet** for the legs (4) will be added with their files.
 
 !!! warning "Ongoing: still being added"
     - **Toolhead** (`CAD/V3-Active/Toolhead/`): the LumenPnP-based head as built
     - **Modified 0816 feeder** (`CAD/V3-Active/Feeder/Modified 0816 Feeder/`): the servo feeder body
     - **Electrical mounting brackets** (`CAD/V3-Active/Electrical/Electrical Mounts/`)
     - **Complete assembly** (`PnP_Full_Assembly_V3.step`)
-    - Per-part quantities, and native CAD files (Fusion 360 / SolidWorks / Onshape)
+    - Native CAD files (Fusion 360 / SolidWorks / Onshape)
 
 !!! tip "The camera datum must be flat and crisp"
     The cameras use the datum's white dots as their reference. Print it slowly with a fresh, flat

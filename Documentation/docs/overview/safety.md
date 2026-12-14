@@ -43,7 +43,7 @@ Approach: ISO 12100 style. For each hazard, first design it out, then guard or l
 | Unexpected motion after power loss | whole machine | Klipper needs homing after every power-up; a job never resumes by itself |
 | Unexpected motion from the network | whole machine | Moonraker trusts the local network: connect it only to a network you trust; a running job blocks other machine buttons |
 | Electrical (24 V, mains supply) | electronics enclosure | Electronics enclosed; 24 V line fused; switch off and unplug before opening |
-| Compressed air (about 60 psi) | compressor, tubing, valve, venturi | The valve closes on power loss or any Klipper fault (`shutdown_value: 0`); switch the compressor off and bleed the line before disconnecting tubing |
+| Compressed air (about 70 psi) | compressor, tubing, valve, venturi | The valve closes on power loss or any Klipper fault (`shutdown_value: 0`); switch the compressor off and bleed the line before disconnecting tubing |
 | Noise (hearing) | compressor, venturi exhaust | compressor placed away from the operator; silencer on the venturi exhaust; **hearing protection for extended use** or above 85 dBA |
 | Heat | stepper drivers | No heaters on the machine; drivers run at 0.5 - 1.0 A, well below the TMC5160 limits; board fan output (FAN0) |
 | Small parts | reject bin, feeders | 0603/0805 parts are tiny: keep the reject bin emptied and away from children |

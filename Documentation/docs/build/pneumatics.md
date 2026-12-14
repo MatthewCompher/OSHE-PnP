@@ -5,7 +5,7 @@ valve switches the air to a venturi vacuum generator, which pulls the vacuum at 
 valve only ever switches the **pressure** side, never the vacuum line.
 
 ```
-tank compressor (its regulator at ~70 psi) -> valve P port -> valve A port (3V210-08, Octopus PD12)
+tank compressor (its regulator at ~70 psi) -> valve P port -> valve A port (3V210-08, Octopus FAN2 / PD12)
     -> venturi supply port (CV-10HS) -> venturi vacuum port -> tubing -> rotary fitting -> CP40 nozzle tip
 ```
 
@@ -37,7 +37,7 @@ tank compressor (its regulator at ~70 psi) -> valve P port -> valve A port (3V21
 
 ## Wiring the valve
 
-The valve runs from an Octopus Pro fan header on pin **PD12**.
+The valve runs from the Octopus Pro's **FAN2** header (pin **PD12**).
 
 1. Set that header's voltage jumper to **12 V** (the middle position). On VIN the 12 V coil would
    get 24 V and overheat.
@@ -63,6 +63,8 @@ before lifting at the place (`config.toml [run] vac_ms / release_ms`).
     Mount the compressor away from where the operator stands (on a soft pad to cut vibration) and
     keep the **silencer** on the venturi's exhaust port. Even so, wear hearing protection during
     long runs: see [Safety](../overview/safety.md#hazards-and-how-they-are-handled).
+
+Links, prices and what to look for in a compressor are in the [Bill of Materials](bom.md#pneumatics).
 
 !!! tip "Before disconnecting any tubing"
     Switch the compressor off and open the valve (`VALVE_ON`) to bleed the pressure.
