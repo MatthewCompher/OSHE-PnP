@@ -138,7 +138,10 @@ All source code, firmware, scripts, and configuration files anywhere in this rep
 The firmware in `/Software/Legacy-Marlin` is based on [Marlin](https://github.com/MarlinFirmware/Marlin) (© Marlin Firmware contributors, GPL v3). Our modifications to it are also released under GPL v3.
 
 ### LICENSE-HARDWARE (CERN-OHL-S v2)
-All hardware design files and documentation anywhere in this repository, including `/CAD`, `/BOMs`, hardware in `/Archive`, and this README, are licensed under the [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE-HARDWARE).
+All hardware design files and documentation anywhere in this repository, including `/CAD`, `/BOMs`, hardware in `/Archive`, and this README, are licensed under the [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE-HARDWARE), **except the tape feeder below**.
+
+### Exception: the tape feeder (CC BY-NC 4.0, non-commercial)
+The tape feeder in [`/CAD/V3-Active/Feeder/Modified 0816 Feeder`](CAD/V3-Active/Feeder/Modified%200816%20Feeder) is **not** covered by CERN-OHL-S. It is our modification of the [0816 SMT feeder by mgrl](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder), via the [low-profile worm-gear remix by Hermida](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place) ([Hermida on MakerWorld](https://makerworld.com/en/@ihermida)), and keeps their licence: [Creative Commons Attribution-NonCommercial 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). You may use, change and share it, with credit, but **not for commercial purposes**. The rest of the machine does not depend on this feeder: it can drive other feeder designs, so a commercial build only needs a different feeder. See the folder's [LICENSE](CAD/V3-Active/Feeder/Modified%200816%20Feeder/LICENSE.md).
 
 ### Media (CC BY-SA 4.0)
 Photos, renders, and other images, including everything in `/Media`, are licensed under [Creative Commons Attribution-ShareAlike 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

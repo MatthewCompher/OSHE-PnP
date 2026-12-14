@@ -4,6 +4,9 @@ A **job file** (`<board>-top.job.json`) lists every part to place on one side of
 order, in board coordinates. It is made on your computer with **pnpslice**, the project's slicer.
 It never contains machine coordinates: the machine finds the board itself.
 
+This page is the short version. Everything pnpslice does is in the
+[Slicer (pnpslice)](../slicer/index.md) guide.
+
 ## Get pnpslice
 
 === "Windows app (easiest)"

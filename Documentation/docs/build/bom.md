@@ -10,9 +10,8 @@ Everything you buy to build one V3 machine. Printed parts are in
 - Links are examples of where the team bought each part. Any part with the same specification works.
 
 !!! warning "Ongoing"
-    The toolhead, wiring and feeder guides are still being written, so a few of their parts (the
-    Arduino Uno, feeder servos, LEDs, USB hub, wire and connectors) are not listed yet, and some
-    prices are missing.
+    The toolhead and wiring guides are still being written, so a few of their parts (LEDs, USB
+    hub, wire and connectors) are not listed yet, and some prices are missing.
 
 ## Cost
 
@@ -39,7 +38,7 @@ Everything you buy to build one V3 machine. Printed parts are in
 | 1 roll | GT2 timing belt, 6 mm wide | 5 m | | [Amazon](https://a.co/d/0fU0YKmf) |
 | 4 | Copper belt crimps, GT2 6 mm | 12 | | [Amazon](https://a.co/d/0eFaux05) |
 | 3 | NEMA 17 stepper motor (2 for XY, 1 for Z) | | salvaged (est. $27 for 3) | from an Ender 3 |
-| 13 | Brass tapered heat-set insert, M3 x 0.5 mm, McMaster **94180A331** | | | McMaster-Carr |
+| 31 | Brass tapered heat-set insert, M3 x 0.5 mm, McMaster **94180A331** (frame 2, staging plate 11, feeders 18) | | | McMaster-Carr |
 
 ## Electronics and power
 
@@ -50,9 +49,32 @@ Everything you buy to build one V3 machine. Printed parts are in
 | 1 | **Raspberry Pi 4** | | |
 | 1 | 5" touchscreen, EastRising **ER-TFTV050A3** | est. $25 to $50 | |
 | 1 | 24 V power supply | salvaged (est. $30) | from an Ender 3 |
-| 1 | **Mean Well LRS-50-5** (5 V, 10 A): feeder servos, Arduino and lights | $18.50 | |
+| 1 | **Mean Well LRS-50-5** (5 V, 10 A): feeder servos and peel motors, Arduino and lights | $18.50 | |
+| 1 | **Arduino Uno R3**: second Klipper MCU (feeder servos, lights) | | |
 | 1 | Down camera: **Arducam 12MP USB**, M12 manual-focus lens | $59.99 | [Amazon](https://a.co/d/09Hs0OEY) |
 | 1 | Up camera: **720P USB 2.0 UVC**, 120° (InnoMaker U20CAM-720P) | $15.99 | [Amazon](https://a.co/d/0aNI2xKb) |
+
+## Feeders
+
+Three feeders ([Feeder Hardware](feeders.md)). The feeder design is licensed **CC BY-NC 4.0**
+(non-commercial), unlike the rest of the machine: see
+[Contributing and License](../project/contributing.md#license).
+
+| Qty | Part | Notes |
+|---|---|---|
+| 3 | **MG90S**-type metal-gear micro servo, **180°** | not a "360°" continuous-rotation servo; plastic-gear servos strip |
+| 3 | N20 6 V gear motor | cover-tape peel motor |
+| 3 | limit switch | starts and stops the peel motor |
+| | hook-up wire | servo signal to the Uno; power to the 5 V rail |
+
+Heat-set inserts and fasteners for the feeders are included in the totals above and below.
+
+## Reel holder
+
+| Qty | Part | Notes |
+|---|---|---|
+| 1 | Stainless steel rod, **5 mm x 300 mm** | any rod of that size |
+| 650 mm | PVC pipe, **1-1/4 in** (about 42 mm / 1.66 in outside diameter) | cut into two 300 mm rollers |
 
 ## Toolhead
 
@@ -129,17 +151,19 @@ each one goes.
 | 19 | M3x12 SHCS | XY joints to carriages (8), plate brackets (8), camera datum (3) |
 | 14 (6 with acrylic) | M3x10 SHCS | plate corners (8), PCB mounts (6) |
 | ~26 | M3x8 SHCS | linear rails (every other hole) |
+| 27 | M3 screw, short (length not critical) | feeders, 9 each |
 | 10 (8 with acrylic) | M3x6 SHCS | double brackets (8), plate spacers (2) |
 | 4 | M2.5x16 SHCS | up camera module |
 | 8 | M2.5x8 SHCS | touchscreen and Pi |
 | 10 | M5 hex nut | |
 | 2 | M4 hex nut | |
-| 12 | M3 hex nut | |
+| 21 | M3 hex nut | staging plate 8, up camera 4, feeders 9 |
 | 4 | M2.5 hex nut | |
 | 28 | M5 washer | |
 | 2 | M3 washer | |
 | 20 | M5 T-nut, 20-series (self-aligning preferred) | |
 | ~52 | M3 T-nut, 20-series, self-aligning | rails ~26, staging plate 26 |
+| 3 | T-nut and screw | one per feeder, on the front rail |
 
 A metric socket head and button head assortment covers most of these; buy the long M5 screws
 (M5x60, M5x50, M5x40) separately.
