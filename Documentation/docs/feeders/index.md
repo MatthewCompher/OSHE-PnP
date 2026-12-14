@@ -3,7 +3,7 @@
 Each feeder holds one reel of 8 mm component tape. A servo pushes a lever that pulls the tape
 forward by one pocket, so the next part sits under the pick spot.
 
-![The tape feeders](../assets/media/feeders.JPG)
+![The tape feeders](../assets/media/feeders.jpg)
 
 ## Hardware at a glance
 
