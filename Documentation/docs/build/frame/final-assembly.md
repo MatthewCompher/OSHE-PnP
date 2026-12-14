@@ -74,8 +74,7 @@ socket head screws and **4 M3 hex nuts**.
     Visual homing and every camera calibration use datum dot 0 as the origin. If the datum moves,
     redo [Calibration](../../calibration/index.md) from step 2.
 
-!!! note "Coming"
-    Optional TPU feet for the four legs will be added with their files.
+**Optional feet:** print 4 `Electrical/Misc/TPU Foot` in TPU and fit one under each leg.
 
 ## Touchscreen
 
