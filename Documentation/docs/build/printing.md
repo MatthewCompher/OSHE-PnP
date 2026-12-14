@@ -52,6 +52,7 @@ Parts named **A** and **B** are mirror images: print one of each. Quantities are
 ### Feeders
 | Folder | Notes |
 |---|---|
+| `Feeder/Modified 0816 Feeder/Prints/` (`bigSide`, `LittleSide`, `swiper`, `tape spring lever`) and the remix parts in `Feeder/Modified 0816 Feeder/` (`lever`, `link`, `spring`, `worm`, `0.7m-15T-6mm-gear`, `0.7m-16T-6mm-gear`, `backDoor`) | one set per feeder: see [Feeder Hardware](feeders.md). Licensed **CC BY-NC 4.0** (non-commercial) |
 | `Feeder/Tape Alignment/LeftEndV2`, `RightEndV2`, `RibV4` | [reel holder](reel-holder.md): one left end, one right end, and one more rib than you have reels |
 | `Feeder/Manual Feeder/ManualFeederLeftV2`, `RightV2` | a hand-loaded track (no servo) |
 
@@ -65,7 +66,7 @@ Parts named **A** and **B** are mirror images: print one of each. Quantities are
 
 !!! warning "Ongoing: still being added"
     - **Toolhead** (`CAD/V3-Active/Toolhead/`): the LumenPnP-based head as built
-    - **Modified 0816 feeder** (`CAD/V3-Active/Feeder/Modified 0816 Feeder/`): the servo feeder body
+    - **Modified 0816 feeder** (`CAD/V3-Active/Feeder/Modified 0816 Feeder/`): the parts are in; a single STEP file of the feeder is being added
     - **Electrical mounting brackets** (`CAD/V3-Active/Electrical/Electrical Mounts/`)
     - **Complete assembly** (`PnP_Full_Assembly_V3.step`)
     - Native CAD files (Fusion 360 / SolidWorks / Onshape)

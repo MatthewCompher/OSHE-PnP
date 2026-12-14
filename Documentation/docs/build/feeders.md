@@ -2,7 +2,7 @@
 
 V3 uses the **0816 tape feeder** (original design by mgrl), via a
 [low-profile worm-gear remix](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place)
-from MakerWorld that we modified further to fit standard fasteners. Each feeder has two moving
+by [Hermida](https://makerworld.com/en/@ihermida) on MakerWorld that we modified further to fit standard fasteners. Each feeder has two moving
 parts:
 
 - a **servo** swings a lever that advances the tape by one pocket (4 mm for 0603/0805 paper tape);
@@ -10,16 +10,16 @@ parts:
   when the cover tape goes slack and stops it once the tape is tight again, so it needs no control.
   This take-up mechanism is the remix's, unchanged.
 
-The machine has three feeder slots; the reels sit in the [reel holder](../build/reel-holder.md).
+This machine was built with three of them; the reels sit in the [reel holder](reel-holder.md). More feeders, or a different feeder design, can be used: see [More feeders, or a different feeder](../feeders/index.md#more-feeders-or-a-different-feeder).
 
-The feeder design is licensed **CC BY-NC 4.0**, not CERN-OHL-S like the rest of the hardware:
-see [Contributing and License](../project/contributing.md#third-party-work).
+The feeder design is licensed **CC BY-NC 4.0** (non-commercial), not CERN-OHL-S like the rest of the
+hardware: see [Contributing and License](../project/contributing.md#license).
 
 ## Parts per feeder
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 set | printed parts | one of each part in [Print the Parts: Feeders](../build/printing.md#feeders) |
+| 1 set | printed parts | one of each part in [Print the Parts: Feeders](printing.md#feeders) |
 | 1 | MG90S-type metal-gear micro servo, **180°** | not a "360°" continuous-rotation servo; plastic-gear servos strip |
 | 1 | N20 6 V gear motor | the cover-tape peel motor |
 | 1 | limit switch | switches the peel motor (see the remix's model for where it sits) |
@@ -30,8 +30,8 @@ see [Contributing and License](../project/contributing.md#third-party-work).
 | | hook-up wire | servo signal to the Uno; servo and motor power to the 5 V rail |
 
 Shared by all feeders: the **Arduino Uno** (already in the machine as the second Klipper MCU) and
-a **separate 5 V supply** with a +/− rail that powers every servo and peel motor, rated 3 A or more
-([Electronics and Wiring](../build/electronics.md#components)).
+a **separate 5 V supply** with a +/− rail that powers every servo and peel motor, rated 3 A or more (this machine uses a Mean Well LRS-50-5, 5 V 10 A; see the [Bill of Materials](bom.md#electronics-and-power))
+([Electronics and Wiring](electronics.md#components)).
 
 ## Print
 
@@ -64,28 +64,28 @@ little side closes it like a cover.
     | peel motor, through its limit switch | the 5 V rail, + and −; the motors are daisy-chained from one feeder to the next |
 
     Join the 5 V rail's − to an Uno GND pin. Never power the servos or motors from the Uno's 5 V
-    pin ([wiring rules](../build/electronics.md#wiring-rules-we-learned)). Check the wire order before
+    pin ([wiring rules](electronics.md#wiring-rules-we-learned)). Check the wire order before
     powering up: reversed power kills a micro servo instantly.
 
 8. Mount the feeder on the front rail with a T-nut in the rail's slot. Slots are counted left to
    right from the front; slot 1 is the feeder against the
    [datum](../calibration/motion-homing.md#5-datum-reference).
-9. Make sure the reel turns freely in the [reel holder](../build/reel-holder.md): a dragging reel is the
+9. Make sure the reel turns freely in the [reel holder](reel-holder.md): a dragging reel is the
    most common cause of short feeds.
 
 ## Set up and test
 
-1. [Load tape](./loading-tape.md) and run `FEEDER_TOGGLE SLOT=n COUNT=3`: three clean
+1. [Load tape](../feeders/loading-tape.md) and run `FEEDER_TOGGLE SLOT=n COUNT=3`: three clean
    advances of one pocket each.
 2. If the tape falls short or the servo buzzes at the end of the stroke,
-   [tune the stroke angle](./troubleshooting.md#tuning-the-stroke-angle). The feeders on
+   [tune the stroke angle](../feeders/troubleshooting.md#tuning-the-stroke-angle). The feeders on
    this machine use 105° (F1, F2) and 90° (F3); start a new feeder at 105°.
-3. [Teach the pick spot](./teaching.md).
+3. [Teach the pick spot](../feeders/teaching.md).
 
-The servo settings, macros and slot table are in [Feeders](./index.md).
+The servo settings, macros and slot table are in [Feeders](../feeders/index.md).
 
 !!! warning "Ongoing"
     The modified feeder CAD is being cleaned up into one STEP file (each part as a separate body)
     next to the STLs.
 
-Next: the [reel holder](../build/reel-holder.md).
+Next: the [reel holder](reel-holder.md).

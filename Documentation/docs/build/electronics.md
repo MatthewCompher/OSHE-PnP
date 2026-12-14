@@ -15,7 +15,7 @@
 | 5" touchscreen (EastRising ER-TFTV050A3) | KlipperScreen | Pi (display + touch) |
 | Steppers | 2 x NEMA 17 (CoreXY), 1 x NEMA 17 (Z), 1 x NEMA 11 (rotation) | Octopus |
 | Down / up camera | Arducam 12MP USB / InnoMaker 720P USB | Pi |
-| Servos | one hobby servo per feeder | Uno signal pins, **separate 5 V supply** |
+| Feeder servos and peel motors | one MG90S-type servo and one N20 peel motor per feeder ([Feeder Hardware](feeders.md)) | servo signal to the Uno; power from the **separate 5 V supply** |
 | Solenoid valve (TAILONZ 3V210-08, **12 V**) | vacuum on/off | Octopus **FAN2**, header jumper set to **12 V** |
 | 24 V supply, fuse | power for the Octopus | Octopus power input |
 | 5 V supply (Mean Well LRS-50-5) | feeder servos, Arduino, lights | servo 5 V rail, Uno, LED strips |
@@ -35,8 +35,9 @@ From `Software/Klipper/printer.cfg`, `pnp_feeders.cfg` and `LEDS.cfg`.
 | `neopixel leds` | toolhead: LED 1 status, LEDs 2-3 down light | PB10 | |
 | `neopixel up_light` | up-camera ring (6 LEDs) | `uno:PB3` (Uno D11) | |
 | `neopixel frame` | frame strip (44 LEDs) | `uno:PB2` (Uno D10) | |
-| `servo feeder_1` | feeder slot 1 | `uno:PD5` (Uno D5) | the working feeder |
-| `servo feeder_2`, `_3` | feeder slots 2, 3 | `uno:PD6`, `uno:PD3` | not in use |
+| `servo feeder_1` | feeder slot 1 (F1) | `uno:PD3` (Uno D3) | |
+| `servo feeder_2` | feeder slot 2 (F2) | `uno:PD6` (Uno D6) | |
+| `servo feeder_3` | feeder slot 3 (F3) | `uno:PD5` (Uno D5) | |
 
 All TMC5160s share software SPI: SCLK PA5, MOSI PA7, MISO PA6.
 

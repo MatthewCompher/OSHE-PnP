@@ -93,7 +93,8 @@ We utilize and build upon the work of the open-source community:
     * Our implementation includes optimization for use with 4040 v-slotted aluminum extrusion (commonly found on Ender 3), found in `/V2-Legacy/PushPullFeeder`.
     * We found our modified feeder is pretty unreliable, and in our testing, we struggled to have it operate consistently with our current modifications to work with 40-wide extrusion.
 * **0816 SMT Automatic Feeder:** the original design is by **mgrl** ([mgrl.de](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder)).
-    * We started from a community **low-profile worm-gear** remix of it on MakerWorld (link below) and modified that further to fit the standard fasteners we had on hand (`/V3-Active/Feeder`).
+    * **Licence: CC BY-NC 4.0 (non-commercial).** The feeder files in `/V3-Active/Feeder/Modified 0816 Feeder` keep this licence; they are the one exception to CERN-OHL-S in this repository. See that folder's `LICENSE.md`.
+    * We started from the **low-profile worm-gear** remix of it by **Hermida** on MakerWorld ([@ihermida](https://makerworld.com/en/@ihermida), CC BY-NC 4.0; link below) and modified that further to fit the standard fasteners we had on hand (`/V3-Active/Feeder`).
     * [Original 0816 Website](https://docs.mgrl.de/maschine:pickandplace:feeder:0816feeder)
     * [0816 Low-Profile Worm Gear Feeder (pick and place)](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place#profileId-714997)
     * Our implementation references the original 0816 feeder with the low profile enhancements, modified to fit standard fastener hardware we had on hand `/V3-Active/Feeder`. Please follow their guides and documentation for additional information.

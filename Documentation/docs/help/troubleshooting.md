@@ -1,5 +1,10 @@
 # Troubleshooting
 
+Feeders and the slicer have their own pages:
+[Feeder testing and troubleshooting](../feeders/troubleshooting.md) (short feeds, buzzing
+servos, stroke tuning, wiring checks) and
+[Slicer problems](../slicer/problems.md) (every pnpslice message and how to fix it).
+
 ## Motion and homing
 
 | Problem | What to check |
@@ -28,7 +33,7 @@
 
 | Problem | What to check |
 |---|---|
-| Empty picks | tape not advanced (feeder); pick spot drifted (re-teach); air pressure; tip clogged |
+| Empty picks | tape not advanced ([feeder troubleshooting](../feeders/troubleshooting.md#problems)); pick spot drifted (re-teach); air pressure; tip clogged |
 | Part drops before placing | `vac_ms` too short; leak at the rotary fitting or tubing |
 | Part sticks to the nozzle after placing | `release_ms` too short; touch height too high for the board |
 | Part placed at the wrong height | wrong tip recorded (`tip`), or the board isn't seated flat |
