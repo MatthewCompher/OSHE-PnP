@@ -1,6 +1,6 @@
 # 3. Touchscreen
 
-The 7" touchscreen runs **KlipperScreen**. Everything needed to run the machine is under the
+The 5" touchscreen runs **KlipperScreen**. Everything needed to run the machine is under the
 **Pick & Place** menu - no laptop needed.
 
 ## Pick & Place menu

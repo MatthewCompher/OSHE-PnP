@@ -22,7 +22,7 @@ feeders sit at the front, and two cameras tell the software exactly where everyt
 | **Cameras** | Down camera on the toolhead (finds the board, checks placed parts), up camera under the plate (checks the part on the nozzle) |
 | **Feeders** | 0816-style tape feeders, each advanced by a hobby servo driven by an Arduino Uno |
 | **Pneumatics** | Compressor and solenoid valve for the nozzle vacuum |
-| **Electronics** | BTT Octopus Pro (motion), Arduino Uno (servos, lights), Raspberry Pi 4 (host), 7" touchscreen |
+| **Electronics** | BTT Octopus Pro (motion), Arduino Uno (servos, lights), Raspberry Pi 4 (host), 5" touchscreen |
 
 ## The software
 

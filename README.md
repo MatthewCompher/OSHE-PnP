@@ -23,8 +23,8 @@ Technological University, so that small labs and hobbyists can assemble boards w
 industrial machine.
 
 **Project state: functional prototype (Fall 2026).** The machine runs complete jobs from its
-touchscreen. The V3 bill of materials, wiring diagram, step-by-step build guide and some CAD are
-still being added (see [What's still missing](#-whats-still-missing)).
+touchscreen. The frame build guide and the bill of materials are written; the toolhead guide,
+wiring diagram and some CAD are still being added (see [What's still missing](#-whats-still-missing)).
 
 ### 🛠️ What V3 does (acceptance runs, 2026-11-18)
 
@@ -56,6 +56,7 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 | How it works, specs | [Documentation/docs/overview](Documentation/docs/overview/index.md) |
 | **Safety** (read first) | [Documentation/docs/overview/safety.md](Documentation/docs/overview/safety.md) |
 | Building one | [Documentation/docs/build](Documentation/docs/build/index.md) |
+| **Bill of materials** (parts, links, prices) | [Documentation/docs/build/bom.md](Documentation/docs/build/bom.md) |
 | Installing the software | [Documentation/docs/software/install.md](Documentation/docs/software/install.md) |
 | Running a job | [Documentation/docs/operate](Documentation/docs/operate/index.md) |
 | Results | [Documentation/docs/testing/results.md](Documentation/docs/testing/results.md) |
@@ -68,7 +69,7 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 | Folder | Contents |
 |---|---|
 | [`CAD/`](CAD) | STEP / 3MF / DXF files: `V3-Active` (current), `V2-Legacy`, `V1-Legacy` |
-| [`BOMs/`](BOMs) | bills of materials (V3 being written; V1/V2 in `Legacy/`) |
+| [`BOMs/`](BOMs) | V1/V2 bills of materials (`Legacy/`); the V3 one is in the docs: [Bill of Materials](Documentation/docs/build/bom.md) |
 | [`Software/Klipper/`](Software/Klipper) | Klipper config (`printer.cfg`, macros, feeders, lights) and the touchscreen Job page |
 | [`Software/pnpvision/`](Software/pnpvision) | the machine software on the Pi: calibration, board alignment, job runner, reports |
 | [`Software/Slicer/`](Software/Slicer) | **pnpslice**: KiCad board -> job file (Windows app or Python) |
@@ -100,8 +101,9 @@ Questions, ideas and other OSHE projects: **[oshe.io](https://oshe.io)** and the
 
 ## 🚧 What's still missing
 
-- V3 toolhead, modified 0816 feeder, electrical mounting brackets and the complete assembly in `CAD/V3-Active`
-- V3 bill of materials, wiring diagram and step-by-step build guide with photos
+- V3 toolhead, electrical mounting brackets and the complete assembly in `CAD/V3-Active`; the modified 0816 feeder files are in, still being tidied
+- V3 toolhead and belt routing guides, and the wiring diagram
+- A few links and prices in the bill of materials
 - A hardware emergency-stop switch (the machine has a software emergency stop on the touchscreen)
 
 ## ⚠️ Safety in one paragraph
