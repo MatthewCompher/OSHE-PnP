@@ -52,7 +52,7 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 
 | Start here | Link |
 |---|---|
-| **State of the machine, open problems (Dec 2026)** | [Documentation/docs/start-here.md](Documentation/docs/start-here.md) |
+| **Start here: state of the machine, open problems** | [Documentation/docs/start-here.md](Documentation/docs/start-here.md) |
 | How it works, specs | [Documentation/docs/overview](Documentation/docs/overview/index.md) |
 | **Safety** (read first) | [Documentation/docs/overview/safety.md](Documentation/docs/overview/safety.md) |
 | Building one | [Documentation/docs/build](Documentation/docs/build/index.md) |

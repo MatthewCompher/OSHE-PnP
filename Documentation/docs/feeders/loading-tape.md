@@ -19,3 +19,20 @@
 
 When the tape type or feeder position changed, re-teach the pick spot: [Teaching a Feeder](teaching.md).
 0402 tape shows two parts per stroke: see [Two parts per stroke](teaching.md#two-parts-per-stroke-0402).
+
+## Changing the tape
+
+To put a different part in a feeder (or move a tape to another feeder):
+
+1. **Take the old tape out.** Free its cover tape from the take-up, pull the tape back out of the
+   feeder towards the reel, and take the reel out of the holder.
+2. **Load the new tape** as above (steps 1 to 7).
+3. **Fit the right tip** for the new package: **N08** for 0603 and 0805, **N045** for 0402
+   ([Nozzle Tips](../guides/nozzle-tips.md)). For example `tip N08 --current`, then **Vision home**.
+4. **Re-teach the feeder** with that tip on: feed once (`FEEDER_TOGGLE SLOT=n`), jog the nozzle
+   onto the part, then
+   `teach-feeder Fn --servo n --package <KiCad footprint>`, for example
+   `teach-feeder F2 --servo 2 --package R_0805_2012Metric`
+   ([Teaching a Feeder](teaching.md)). This replaces the feeder's old setup.
+5. **Check it:** `feeder-cycle Fn --n 5` picks five parts and drops them in the reject bin.
+6. Update the machine state table on [Start Here](../start-here.md#machine-state-2026-12-14).
