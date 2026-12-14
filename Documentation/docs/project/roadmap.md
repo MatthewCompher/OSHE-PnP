@@ -2,7 +2,7 @@
 
 ## Ongoing (being written or built now)
 
-- **V3 CAD**: native CAD files, the V3 toolhead and `PnP_Full_Assembly_V3.step` in the repository
+- **V3 CAD**: a single STEP file of the modified feeder
 - **V3 bill of materials**: remaining links and prices (see [Bill of Materials](../build/bom.md))
 - **Step-by-step V3 build guide**: the frame, gantry and staging plate are written; the toolhead,
   belts and wiring guides are still to come
