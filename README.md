@@ -93,8 +93,8 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 3. Install MainsailOS, Klipper and pnpvision on a Raspberry Pi 4 ([Install from Scratch](Documentation/docs/software/install.md)).
 4. Calibrate the cameras once ([Calibration](Documentation/docs/calibration/index.md)).
 5. Slice your KiCad board with **pnpslice** and run it ([Running Jobs](Documentation/docs/operate/index.md)).
-   The Windows app `pnpslice.exe` is built with `Software/Slicer/build_exe.ps1` (it will also be
-   attached to the repository's **Releases**); or run pnpslice from Python on any OS.
+   The Windows app `pnpslice.exe` is on the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0) (or build it with
+   `Software/Slicer/build_exe.ps1`); or run pnpslice from Python on any OS.
 
 Questions, ideas and other OSHE projects: **[oshe.io](https://oshe.io)** and the
 [OSHE GitHub](https://github.com/OSHE-Github).

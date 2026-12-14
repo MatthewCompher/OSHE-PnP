@@ -18,9 +18,9 @@ All files are STEP; open them in your slicer (or any CAD program) and export wha
 
 Parts named **A** and **B** are mirror images: print one of each. Quantities are for one machine.
 The whole machine is in `Master Assembly/F2026 Assembly.zip`: unzip it for `F2026 Assembly.step`,
-which opens in any CAD program. The editable Fusion 360 archive (`F2026 Assembly.f3z`) is too big
-for the repository and is a download on the project's
-[GitHub Releases](https://github.com/OSHE-Github/OSHE-PnP/releases).
+which opens in any CAD program. For editing the model in Fusion 360 there is also an optional
+archive, `F2026.Assembly.f3z`, on the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0) (too big for the repository).
+You don't need it to build the machine.
 
 Where a file name ends in **xN** (for example `Panel Clip x6`), print N of it; otherwise print one,
 unless the table says differently.

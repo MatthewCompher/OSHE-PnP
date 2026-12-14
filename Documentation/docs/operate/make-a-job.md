@@ -13,7 +13,7 @@ This page is the short version. Everything pnpslice does is in the
 
     Double-click `pnpslice.exe`. No Python needed. Build it once with
     `Software/Slicer/build_exe.ps1` (it lands in `Software/Slicer/dist/`; see
-    `Software/Slicer/README.md`); it will also be attached to the repository's **Releases**.
+    `Software/Slicer/README.md`), or download it from the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0).
 
 === "From source (any OS)"
 

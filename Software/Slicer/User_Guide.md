@@ -67,7 +67,7 @@ flagged to be skipped (see [section 10](#10-excluding-parts) and
 
 ### The Windows app (easiest)
 
-Double-click **`pnpslice.exe`** (from the repository's Releases, or built with
+Double-click **`pnpslice.exe`** (from the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0), or built with
 `build_exe.ps1` into `Slicer\dist\`). Nothing to install. It opens the board you used last;
 dropping a `.kicad_pcb` file onto `pnpslice.exe` opens that board instead. The first start takes
 a few seconds while it unpacks.

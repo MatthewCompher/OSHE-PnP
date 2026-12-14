@@ -48,7 +48,7 @@ step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame
     * `/Mounts`: `PCB Mount Static` + `PCB Mount Dynamic`, the camera datum (`CameraDatum.3mf` multi-colour, or the `CameraDatum NO AMS` parts), the reject bin (`DiscardBinV3`), and `/Up Camera Mount` (camera mount, LED light plate, diffuser)
 * **/Feeder**: `/Modified 0816 Feeder` (the servo feeder), `/Tape Alignment` (the [reel holder](../Documentation/docs/build/reel-holder.md): end pieces and ribs), `/Manual Feeder` (hand-loaded track)
 * **/Electrical**: `/HMI` touchscreen frame, arm and end mount; `/Electronic Mounts` (24 V and 5 V supply, Arduino and control board mounts); `/Electronic Panels` (electronics base, cap and LED panels, back panels, clips); `/Misc` (frame parts and the optional TPU feet)
-* **/Master Assembly**: the whole machine as `F2026 Assembly.zip` (the STEP file, zipped from ~96 MB to ~15 MB; unzip, then open in any CAD program). The editable Fusion 360 archive (`F2026 Assembly.f3z`, ~118 MB) is too big for the repository: download it from the project's [GitHub Releases](https://github.com/OSHE-Github/OSHE-PnP/releases).
+* **/Master Assembly**: the whole machine as `F2026 Assembly.zip` (the STEP file, zipped from ~96 MB to ~15 MB; unzip, then open in any CAD program). For editing in Fusion 360 there is also an optional archive, `F2026.Assembly.f3z` (~118 MB), too big for the repository: it is on the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0). You don't need it to build the machine.
 
 > [!NOTE]
 > **Still being tidied:** `/Feeder/Modified 0816 Feeder` (a single STEP file of the feeder is being
