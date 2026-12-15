@@ -30,7 +30,7 @@
 |---|---|
 | Samsung CP40 nozzle tips (N08 for 0603/0805) | replace when bent or clogged |
 | Component tape (8 mm paper) | see [Loading Tape](../feeders/loading-tape.md) |
-| Hobby servos | the weak point of the feeders: keep a spare |
+| MG90S feeder servos | the weak point of the feeders: keep a spare (they come in packs of 4) |
 | Compressor | drain any water trap as its manual says |
 | Venturi silencer | replace if clogged (vacuum gets weaker) or missing (noise) |
 | Hearing protection | ear plugs or muffs for operators of long runs |

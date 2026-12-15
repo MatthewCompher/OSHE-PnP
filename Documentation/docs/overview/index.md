@@ -20,7 +20,7 @@ feeders sit at the front, and two cameras tell the software exactly where everyt
 | **Toolhead** | LumenPnP-style holder for Samsung CP40 nozzle tips, NEMA 11 rotation motor, down camera, LEDs |
 | **Staging plate** | Printed tiles holding the PCB mounts, the camera datum (reference grid), the reject bin and the up camera |
 | **Cameras** | Down camera on the toolhead (finds the board, checks placed parts), up camera under the plate (checks the part on the nozzle) |
-| **Feeders** | 0816-style tape feeders, each advanced by a hobby servo driven by an Arduino Uno |
+| **Feeders** | 0816-style tape feeders, each advanced by an MG90S servo driven by an Arduino Uno |
 | **Pneumatics** | Compressor and solenoid valve for the nozzle vacuum |
 | **Electronics** | BTT Octopus Pro (motion), Arduino Uno (servos, lights), Raspberry Pi 4 (host), 5" touchscreen |
 

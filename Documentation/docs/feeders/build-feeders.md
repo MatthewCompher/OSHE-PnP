@@ -1,7 +1,7 @@
 # Building Feeders
 
 The full build instructions are in the Build section:
-**[6. Feeder Hardware](../build/feeders.md)**. That page has the parts list, print settings,
+**[8. Feeder Hardware](../build/feeders.md)**. That page has the parts list, print settings,
 assembly steps, wiring and first test.
 
 In short:

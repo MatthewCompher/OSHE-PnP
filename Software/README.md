@@ -34,7 +34,7 @@ The obsolete Arduino Nano feeder firmware (replaced by Klipper servos on the Uno
 
 | | |
 |---|---|
-| Controller | BTT Octopus Pro (STM32H723), TMC5160 drivers; Arduino Uno R3 as second Klipper MCU |
+| Controller | BTT Octopus Pro V1.1 (STM32H723), 4 x TMC5160T drivers; Arduino Uno R3 as second Klipper MCU |
 | Host | Raspberry Pi 4 (1 GB), MainsailOS, user `pnp`, repository at `~/OSHE-PnP` |
 | Kinematics | CoreXY; travel X 0 - 235, Y 0 - 343, Z 0 - 51 mm |
 | **Z direction** | **0 = top, larger Z = nozzle lower.** Plate at about Z 50, PCB top at Z 39.5 (N08 tip), travel at Z 26, Z 22 in front of Y 30 (feeders) |
@@ -42,7 +42,7 @@ The obsolete Arduino Nano feeder firmware (replaced by Klipper servos on the Uno
 | Homing | sensorless, then **Vision home** re-zeros X/Y on datum dot 0 with the down camera |
 | Cameras | down: Arducam 12MP (1920 x 1080, `/webcam/`); up: InnoMaker 720P (1280 x 720, `/webcam2/`, fixed exposure) |
 
-## 📋 Status (2026-11-18)
+## 📋 Status (2026-12-14)
 
 | Subsystem | State |
 |---|---|
@@ -52,7 +52,8 @@ The obsolete Arduino Nano feeder firmware (replaced by Klipper servos on the Uno
 | Board alignment from copper pads | ✅ working (before every job) |
 | Up-camera inspection: size, angle, on its side, upside down, empty | ✅ working, rejects go to the bin |
 | Vacuum (compressor, valve, venturi) | ✅ working |
-| Feeders | ✅ F1 working; F2 / F3 abandoned (hardware) |
+| Feeders | ✅ F2 (0805) and F3 (0603) working; F1 out of service on our machine (servo failed); 0402 feeding not reliable |
+| Camera check before every job (no job starts on NO SIGNAL) | ✅ working |
 | Job runner, retries, reject bin, event log, reports | ✅ working: 97.9 % picks, ~511 parts/hour |
 | Touchscreen Job page, SD/USB job loading, emergency stop | ✅ working |
 | Slicer (KiCad -> job), Windows app, dry-run G-code | ✅ working |
@@ -66,5 +67,6 @@ See [Troubleshooting](../Documentation/docs/help/troubleshooting.md). The ones t
 * **TMC registers read zero**: the board has no 24 V (USB power alone isn't enough).
 * **Pi freezes during installs**: 1 GB of RAM. Use SSH + `tmux`, stop KlipperScreen, install with
   `pip install --only-binary=:all:`.
-* **Camera "NO SIGNAL"**: `~/printer_data/logs/crowsnest.log`; "ustreamer not found" -> reinstall
-  crowsnest (`cd ~/crowsnest && sudo make install`, in `tmux`).
+* **Camera "NO SIGNAL"**: the camera dropped off USB; only a **full restart** brings it back
+  (Shutdown, switch off at the back, on again), and no job starts until it does. If it still fails,
+  check `~/printer_data/logs/crowsnest.log`.

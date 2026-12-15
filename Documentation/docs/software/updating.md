@@ -11,6 +11,10 @@ cd ~/OSHE-PnP && git pull
 pnpvision and the Job page (a link into the repository) update right away. Restart the
 touchscreen to load a new Job page: `sudo systemctl restart KlipperScreen`.
 
+!!! tip "No internet on the Pi"
+    To give the Pi internet, plug its Ethernet port into a network that has internet, or connect it to a phone hotspot. Campus Wi-Fi with a login page doesn't work (that's why ours had none). Otherwise, copy the changed files from a computer instead, for example from `Software/pnpvision/pnpvision/`:
+`scp cli.py runner.py pnp@192.168.137.50:~/OSHE-PnP/Software/pnpvision/pnpvision/`. Back up the Pi's copy first (`cp -r ~/OSHE-PnP/Software/pnpvision/pnpvision ~/pnpvision-backup-$(date +%F)`) and never overwrite its `config.toml` or `calibration/`.
+
 ## Klipper configuration
 
 The `.cfg` files on the Pi are **copies**. After a pull that changed one of them, copy it over and

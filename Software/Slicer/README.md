@@ -51,7 +51,7 @@ powershell -ExecutionPolicy Bypass -File .\build_exe.ps1
 ```
 
 It makes a private `.build-venv` (PySide6-Essentials 6.12.0, PyInstaller 6.22.3, pinned) and writes
-`dist\pnpslice.exe`. The `.exe` is not committed (too big for git): attach it to a GitHub Release.
+`dist\pnpslice.exe`. The `.exe` is not committed (too big for git): it is attached to the GitHub Release instead ([v3.0](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0)). Rebuild and attach a new one for each new release.
 Dropping a `.kicad_pcb` onto `pnpslice.exe` opens that board.
 
 ## Set up on your laptop

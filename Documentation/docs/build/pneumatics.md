@@ -1,4 +1,4 @@
-# 5. Pneumatics
+# 6. Pneumatics
 
 The nozzle vacuum comes from compressed air: a tank compressor feeds a solenoid valve, and the
 valve switches the air to a venturi vacuum generator, which pulls the vacuum at the nozzle. The
@@ -56,7 +56,7 @@ Klipper fault or power loss (`value: 0`, `shutdown_value: 0`).
 | Valve | `VALVE_ON` / `VALVE_OFF` in the Mainsail console click the valve |
 | Vacuum | compressor at pressure, `VALVE_ON`, cover the tip with a finger: you should feel suction; a 0603 should jump to the tip |
 
-pnpvision switches the valve itself: vacuum on 150 ms before lifting at the pick, off 200 ms
+pnpvision switches the valve itself: vacuum on 400 ms before lifting at the pick, off 400 ms
 before lifting at the place (`config.toml [run] vac_ms / release_ms`).
 
 !!! warning "Noise"
@@ -68,3 +68,5 @@ Links, prices and what to look for in a compressor are in the [Bill of Materials
 
 !!! tip "Before disconnecting any tubing"
     Switch the compressor off and open the valve (`VALVE_ON`) to bleed the pressure.
+
+Next: [Panels](panels.md).

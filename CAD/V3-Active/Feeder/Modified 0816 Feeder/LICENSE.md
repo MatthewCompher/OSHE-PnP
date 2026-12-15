@@ -29,5 +29,8 @@ One STEP file with the parts we modified: `bigSide`, `LittleSide`, `tape spring 
 `swiper`. The other printed parts are unchanged from the remix: download them from
 <https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place>.
 
+The `Inventor/` folder holds the editable Autodesk Inventor part files the team worked from
+(`assembly_feeder_8mm v1.ipt`, `swiper.ipt`). The full Inventor assembly is not included.
+
 Purchased parts (servo, peel motor, limit switch, heat-set inserts, fasteners) are not modelled
 here.

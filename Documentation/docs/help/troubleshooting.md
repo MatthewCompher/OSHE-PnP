@@ -46,7 +46,7 @@ servos, stroke tuning, wiring checks) and
 | Job page says "pnp_hmi.cfg is not loaded" | `[include pnp_hmi.cfg]` missing in `printer.cfg` |
 | A button says "a job is running" | finish or stop the job first |
 | Job questions don't appear | use `PNP_CONTINUE` / `PNP_STOP` in the console; check `PNP_SCREEN_TEST` |
-| SD/USB: "no card found" | reader plugged into the hub, card inserted; FAT32 or exFAT |
+| SD/USB: "no card found" | reader plugged in (through a hub: the Pi's ports are full), card inserted; FAT32 or exFAT |
 | Logs | `Software/pnpvision/results/run_job_macro.log`, `pnp_cmd_macro.log`, `vision_home_macro.log` |
 
 ## Pi and software
@@ -54,6 +54,18 @@ servos, stroke tuning, wiring checks) and
 | Problem | What to check |
 |---|---|
 | Pi freezes during installs | out of memory: SSH + tmux, stop KlipperScreen, `--only-binary=:all:` |
-| Camera "NO SIGNAL" | crowsnest log; reinstall crowsnest ([Moonraker and Cameras](../guides/moonraker.md)) |
-| MCU "unable to connect" | USB cable; `ls /dev/serial/by-id/`; serial path in `printer.cfg`; Uno must never be on the hub |
+| Camera "NO SIGNAL" | the camera dropped off USB: do a [full restart](#a-camera-shows-no-signal) before any job |
+| MCU "unable to connect" | USB cable; `ls /dev/serial/by-id/`; serial path in `printer.cfg`; the Octopus and the Uno must never go on a hub |
 | Nothing powers on | supply switch; fuse; crimps |
+
+## A camera shows NO SIGNAL
+
+A job can't run without both cameras. If either camera view (Mainsail or the touchscreen) shows the
+black **NO SIGNAL** card, the camera has dropped off the Pi's USB. Replugging it, restarting
+crowsnest or restarting Klipper doesn't bring it back; only a full power cycle does.
+
+**Full restart:** shut down from the touchscreen (power icon -> **Shutdown**) or Mainsail, wait until the screen goes dark, switch the machine off at the back, wait a few seconds, switch it back on.
+
+Then check both camera views show a picture, **Vision home**, and start the job. If the drops keep
+happening, see the open camera problem on [Start Here](../start-here.md#1-cameras-disconnect-while-f1-is-working).
+If it still doesn't come back, check crowsnest ([Moonraker and Cameras](../guides/moonraker.md)).

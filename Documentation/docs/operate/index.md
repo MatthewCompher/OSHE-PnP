@@ -15,6 +15,6 @@ touchscreen.
 6. [Shutdown](shutdown.md).
 
 !!! tip "Your first job"
-    Run the included **Test PCB-top-0603** job (23 x 0603 resistors from feeder F1) with
-    **Dry run** on first: the camera visits every placement and nothing is picked. Then run it for
-    real.
+    Run a small job with **Dry run** on first: the camera visits every placement and nothing is
+    picked. Then run it for real. On our machine, `Test PCB-top-demo.job.json` uses feeders F2
+    (0805) and F3 (0603).

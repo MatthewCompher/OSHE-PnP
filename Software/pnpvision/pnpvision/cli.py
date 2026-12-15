@@ -1024,6 +1024,38 @@ def cmd_run_job(cfg, a):
             lock.close()
 
 
+FULL_RESTART = ("Do a full restart: Shutdown from the touchscreen or Mainsail, switch the machine off "
+                "at the back, then on again")
+
+
+def check_cameras(cfg, roles=("down", "up")):
+    """Before a job: each camera must give a picture. A USB camera that dropped out (crowsnest
+    then serves its black 'NO SIGNAL' card) only comes back after a full power cycle, so the job
+    is not started (2026-12-14). The up light goes on first, so a dark view isn't taken for
+    NO SIGNAL; a job needs it on anyway."""
+    from .camera import CameraNoSignal
+    lc = cfg.get("lighting", {}).get("up", {})
+    if lc.get("type", "none") != "none":
+        try:
+            make_light(lc, make_mr(cfg)).on()
+        except Exception:
+            pass                                  # light trouble shows up in the frame check below
+    for role in roles:
+        try:
+            cam, _ = open_cam(cfg, role)
+            try:
+                cam.fresh(settle_s=0.0)
+            finally:
+                cam.stop()
+        except CameraNoSignal:
+            raise SystemExit(f"job not started: the {role} camera gives no picture (NO SIGNAL). "
+                             f"{FULL_RESTART}.")
+        except SystemExit:
+            raise
+        except Exception as e:
+            raise SystemExit(f"job not started: the {role} camera can't be read ({e}). {FULL_RESTART}.")
+
+
 def _run_job(cfg, a, hmi):
     from .board import BoardPose
     from .feeders import FeederBank
@@ -1035,6 +1067,8 @@ def _run_job(cfg, a, hmi):
         job = json.load(f)
     if job.get("format") != "oshe-pnp-job/1":
         raise SystemExit(f"{a.job}: not an oshe-pnp-job/1 file")
+    say("checking both cameras...")
+    check_cameras(cfg)
     ms_path = C.rel(cfg, "calibration/machine.json")
     ms = MS.load(ms_path)
     from .hmi import homing_problem

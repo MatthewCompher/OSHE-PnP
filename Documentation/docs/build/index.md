@@ -2,27 +2,27 @@
 
 This section takes you from a donor Ender 3 to a machine ready for [Software Setup](../software/index.md).
 
-!!! warning "Ongoing: parts of the V3 build guide"
-    The [frame and motion](frame/index.md) guide (with hardware counts and pictures) and the
-    [bill of materials](bom.md) are written. The **toolhead** guide, the **belt routing** and the
-    **wiring diagram** are still being written.
+Each page lists the parts, inserts and fasteners it needs, so you can gather them before you start
+that sub-assembly. Everything is also in the [Bill of Materials](bom.md).
 
 ## Order
 
 1. [Print the parts](printing.md)
 2. [Take apart the Ender 3](teardown.md)
 3. [Frame and motion](frame/index.md): legs, CoreXY gantry, staging plate, up camera, touchscreen
-4. [Electronics and wiring](electronics.md)
-5. [Pneumatics](pneumatics.md)
-6. [Feeder hardware](feeders.md)
-7. [Reel holder](reel-holder.md)
-8. Then: [Software Setup](../software/index.md) and [Calibration](../calibration/index.md)
+4. [Toolhead](toolhead.md): Z axis, rotation motor, down camera; mounting it and the CoreXY belts
+5. [Electronics and wiring](electronics.md): mounting the boards and supplies, then wiring
+6. [Pneumatics](pneumatics.md)
+7. [Panels](panels.md) (optional, except the back inlet panel)
+8. [Feeder hardware](feeders.md)
+9. [Reel holder](reel-holder.md)
+10. Then: [Software Setup](../software/index.md) and [Calibration](../calibration/index.md)
 
 ## Before you start
 
 ### Tools
-- Metric hex keys (M3, M5 hardware; 1.5 mm for set screws) and a metric wrench set
-- Needle-nose pliers, wire strippers, crimpers (JST and ferrules)
+- Metric hex keys for M2, M2.5, M3, M4 and M5 screws (and 1.5 mm for set screws), and a metric wrench set
+- Needle-nose pliers, wire strippers, a ratcheting crimper for small terminals and a ferrule crimper (examples in the [Bill of Materials](bom.md#tools))
 - Soldering iron (heat-set inserts, LED wiring)
 - A 3D printer for large parts (tested: Bambu Lab A1, Prusa CORE One, Voron 2.4)
 - A computer to flash the SD card and run the slicer
@@ -33,9 +33,10 @@ This section takes you from a donor Ender 3 to a machine ready for [Software Set
 - Using a terminal over SSH (the setup commands are all written out)
 
 ### Materials
-- A Creality Ender 3 (a broken one is fine): extrusion, motors, belts, pulleys, hardware
-- PETG for structural parts and motor mounts, PLA for the rest
-- M3/M4/M5 T-nuts and screws, heat-set inserts
+- A Creality Ender 3 (a broken one is fine): most of the extrusion, the motors and pulleys, the
+  24 V power supply and hardware ([teardown](teardown.md))
+- Filament: PLA for everything; PETG recommended for the parts that hold motors
+- M3 and M5 spring T-nuts, M2 to M5 screws, M2 and M3 heat-set inserts
 - Everything else (electronics, cameras, rails, bearings, pneumatics, fasteners): see the [Bill of Materials](bom.md)
 
 ## Where the files are
