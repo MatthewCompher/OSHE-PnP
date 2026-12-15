@@ -185,7 +185,7 @@ each one goes.
 | 28 (20 with acrylic) | M3x10 SHCS | plate corners (8), PCB mounts (6), toolhead to its block (2), back panels (4), PSU mounts (8) |
 | ~109 | M3x8 SHCS | linear rails (~26), toolhead (9), block to the MGN12 carriage (4), panels (44), electronics mounts (26) |
 | 27 | M3 screw, short (length not critical) | feeders, 9 each |
-| 12 (10 with acrylic) | M3x6 SHCS | double brackets (8), plate spacers (2), toolhead LED mounts (2) |
+| 16 (14 with acrylic) | M3x6 SHCS | double brackets (8), plate spacers (2), toolhead LED mounts (2), belt retainers (4) |
 | 4 | M2.5x16 SHCS | up camera module |
 | 8 | M2.5x8 SHCS | touchscreen and Pi |
 | 4 | M2.5x4 screw | toolhead rotation motor |
@@ -198,9 +198,6 @@ each one goes.
 | 4 | M2.5 hex nut | |
 | 29 | M5 washer | (+ a few spare to shim the toolhead Z idler) |
 | 2 | M3 washer | |
-
-The two `Belt Retainer`s that clamp the CoreXY belts to the toolhead block need a few small M3
-screws of their own; take the length from the part.
 
 | 20 | M5 T-nut, 20-series, spring-loaded (self-aligning) | motor mounts 8, XY joints 8, touchscreen arm 4. About $6.99 for 50 ([Amazon](https://a.co/d/0hFR1k8B)) |
 | ~84 | M3 T-nut, 20-series, spring-loaded (self-aligning) | rails ~26, staging plate 26, side and back panels 16, electronics mounts 16. About $16.99 for 100 ([Amazon](https://a.co/d/04vKQjJW)) |

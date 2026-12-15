@@ -29,13 +29,15 @@ With every version of the machine, certain hardware features are not required fo
 * `Ender-3-Full-Assembly.step`: Included as a reference model for Ender 3 3D printer, which we used to design around for aluminum extrusion and electrical hardware.
 
 ## Design Environment
-* Autodesk Fusion 360, Solidworks, and OnShape were used for modeling and integration of our Pick and Place.
-* All components exported to `.step` and/or `.stl` and are viewable in any CAD software.
+* Autodesk Fusion 360, SolidWorks, OnShape and Autodesk Inventor were used for modeling and integration of our Pick and Place.
+* Every printed part is exported to `.step` (some also `.stl` / `.3mf`) and opens in any CAD program.
+* Editable source files: the whole machine as a Fusion 360 archive (on the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0)), the toolhead as `V3-Active/Toolhead/PNP Toolhead.f3d`, and the feeder's Inventor parts in `V3-Active/Feeder/Modified 0816 Feeder/Inventor/`.
 
 ## V3 Directory
 Parts named **A** and **B** are mirror images: print one of each. Print settings, quantities and
 the full parts list are in the docs: [Print the Parts](../Documentation/docs/build/printing.md);
-step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame/index.md).
+step-by-step assembly is in the [Build guide](../Documentation/docs/build/index.md) (frame and motion,
+toolhead, electronics, panels, feeders, reel holder).
 
 * **/Framing**: legs (`Frame Leg Bottom A/B`, `Middle`, `Spacer`), 4040 spacers (an optional logo version), and the CoreXY corners
     * `TOP motor A` / `TOP motor B`: the two **back** corners with the motors (frame, upper and lower motor mounts)
@@ -47,7 +49,7 @@ step-by-step assembly is in [Frame and Motion](../Documentation/docs/build/frame
     * `/Brackets`: `PlateBracket` (adjustable height) and `Double M3 Bracket 20mm`
     * `/Mounts`: `PCB Mount Static` + `PCB Mount Dynamic`, the camera datum (`CameraDatum.3mf` multi-colour, or the `CameraDatum NO AMS` parts), the reject bin (`DiscardBinV3`), and `/Up Camera Mount` (camera mount, LED light plate, diffuser)
 * **/Feeder**: `/Modified 0816 Feeder` (the servo feeder), `/Tape Alignment` (the [reel holder](../Documentation/docs/build/reel-holder.md): end pieces and ribs), `/Manual Feeder` (hand-loaded track)
-* **/Electrical**: `/HMI` touchscreen frame, arm and end mount; `/Electronic Mounts` (24 V and 5 V supply, Arduino and control board mounts); `/Electronic Panels` (electronics base, cap and LED panels, back panels, clips); `/Misc` (frame parts and the optional TPU feet)
+* **/Electrical**: `/HMI` touchscreen frame, arm and end mount; `/Electronic Mounts` (24 V and 5 V supply, Arduino and control board mounts); `/Electronic Panels` (side and back panels, optional except `Back Inlet`); `/Misc` (`Frame PUG 1, 2` harness mounts and the optional TPU feet)
 * **/Master Assembly**: the whole machine as `F2026 Assembly.zip` (the STEP file, zipped from ~96 MB to ~15 MB; unzip, then open in any CAD program). For editing in Fusion 360 there is also an optional archive, `F2026.Assembly.f3z` (~118 MB), too big for the repository: it is on the [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0). You don't need it to build the machine.
 
 > [!NOTE]

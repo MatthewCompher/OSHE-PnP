@@ -45,10 +45,7 @@ disagrees with an older page in these docs, this page is newer.
 0402 on the N045 tip, the flip check off for 0402 and 0805, slower touch and release Z
 (300 mm/min) and longer vacuum waits (400 / 400 ms) than the November acceptance runs.
 
-**Updating the Pi.** The Pi has no internet of its own (it gets it through the laptop's internet
-connection sharing). Its pnpvision files were copied over with `scp`, so `git status` there shows
-modified files. To update it from GitHub:
-`git checkout -- Software/pnpvision/pnpvision && git pull` (keep `config.toml` and `calibration/`).
+**Updating the Pi.** On school Wi-Fi the Pi had no internet, so `git pull` doesn't work there: either give it internet (Ethernet to a network with internet, or a phone hotspot), or copy the changed files from a computer with `scp` ([Updating](software/updating.md)). On 2026-12-14 the pnpvision code was updated that way; the Pi's git still shows those files as modified, which is expected.
 
 ## Running the machine
 

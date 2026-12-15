@@ -23,8 +23,9 @@ Technological University, so that small labs and hobbyists can assemble boards w
 industrial machine.
 
 **Project state: functional prototype (Fall 2026).** The machine runs complete jobs from its
-touchscreen. The frame build guide and the bill of materials are written; the toolhead guide,
-wiring diagram and some CAD are still being added (see [What's still missing](#-whats-still-missing)).
+touchscreen. The full build guide (frame, toolhead, wiring, pneumatics, panels, feeders), the bill of
+materials and the CAD are written and released as [v3.0](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0);
+what's left is in [What's still missing](#-whats-still-missing).
 
 ### 🛠️ What V3 does (acceptance runs, 2026-11-18)
 
@@ -44,11 +45,10 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 ## 📂 Documentation
 
 > [!IMPORTANT]
-> The **V3 documentation site** is in [`Documentation/`](Documentation): build, software setup,
-> calibration, running jobs, feeders, safety, troubleshooting and results. Read it on GitHub
-> starting at [`Documentation/docs/index.md`](Documentation/docs/index.md), or run it locally
-> (instructions in [`Documentation/README.md`](Documentation/README.md)). It is not published
-> online yet.
+> The **V3 documentation site** is online at **[pnp.oshe.io](https://pnp.oshe.io)**: build, software
+> setup, calibration, running jobs, feeders, safety, troubleshooting and results. Its source is in
+> [`Documentation/`](Documentation) (it also reads on GitHub, starting at
+> [`Documentation/docs/index.md`](Documentation/docs/index.md)).
 
 | Start here | Link |
 |---|---|
@@ -56,6 +56,7 @@ Full numbers, plots and the test procedure: `Documentation/docs/testing/`.
 | How it works, specs | [Documentation/docs/overview](Documentation/docs/overview/index.md) |
 | **Safety** (read first) | [Documentation/docs/overview/safety.md](Documentation/docs/overview/safety.md) |
 | Building one | [Documentation/docs/build](Documentation/docs/build/index.md) |
+| Downloads (Fusion 360 archive of the whole machine, `pnpslice.exe`) | [v3.0 release](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0) |
 | **Bill of materials** (parts, links, prices) | [Documentation/docs/build/bom.md](Documentation/docs/build/bom.md) |
 | Installing the software | [Documentation/docs/software/install.md](Documentation/docs/software/install.md) |
 | Running a job | [Documentation/docs/operate](Documentation/docs/operate/index.md) |
@@ -101,17 +102,20 @@ Questions, ideas and other OSHE projects: **[oshe.io](https://oshe.io)** and the
 
 ## 🚧 What's still missing
 
-- V3 toolhead, electrical mounting brackets and the complete assembly in `CAD/V3-Active`; the modified 0816 feeder files are in, still being tidied
-- V3 toolhead and belt routing guides, and the wiring diagram
-- A few links and prices in the bill of materials
+- A formal wiring diagram (the wiring guide is photo-based) and wire gauges throughout
+- Fastener prices in the bill of materials, and the machine's measured footprint
+- Reliable 0402 feeding, and our feeder F1 (out of service: its servo failed); the feeders are the
+  weakest part of V3 ([Known Limitations](Documentation/docs/overview/limitations.md))
+- A long (multi-hour) test run
 - A hardware emergency-stop switch (the machine has a software emergency stop on the touchscreen)
 
 ## ⚠️ Safety in one paragraph
 
 The gantry moves at up to 400 mm/s: keep hands out while the touchscreen shows **JOB RUNNING**.
 **EMERGENCY STOP** is on the touchscreen (Job page and Pick & Place menu) and in Mainsail; for a
-hard stop switch off the power supply. The compressor and venturi exhaust are loud: **wear hearing
-protection during long runs**. Details: [Safety](Documentation/docs/overview/safety.md).
+hard stop switch off the power supply. The machine is wired to mains: **unplug it before touching the
+electronics**. The compressor and venturi exhaust are loud: **wear hearing protection during long
+runs**. Details: [Safety](Documentation/docs/overview/safety.md).
 
 ## 👥 Team
 

@@ -65,7 +65,7 @@ Files are in `CAD/V3-Active/Toolhead/`; the editable Fusion 360 design is `PNP T
 | 4 | M2x6 screw | camera |
 | 5 | M2x8 screw | MGN7 rail |
 | 4 | M2.5x4 screw | rotation motor |
-| 2 | M3x6 screw | LED mounts |
+| 6 | M3x6 screw | LED mounts (2), belt retainers (2 each, 4) |
 | 9 | M3x8 screw | Z motor 4, rail stoppers 2, belt clamp 1, PUG mount 2 |
 | 1 | M3x30 screw | belt tensioner |
 | 1 | M5x25 screw | Z idler |
@@ -154,8 +154,10 @@ main body.
 
 ![The two LED mounts](../assets/toolhead/toolhead-19.jpg){ width="360" }
 
-**16. LED wiring.** Cut the LED wires to run from the main control board to the left camera LED,
-then on to the right camera LED, along the route shown. Put each LED in its slot once it's wired.
+**16. LED wiring.** The three LEDs are one chain: from the main control board to the **logo LED**
+first, then the **left** camera LED, then the **right** camera LED (that's LED 1, 2 and 3 in
+[Lighting](../guides/lighting.md)). Cut the wires to follow the route shown, and put each LED in its
+slot once it's wired.
 
 ![LED wire route](../assets/toolhead/toolhead-20.jpg){ width="440" }
 
@@ -173,10 +175,10 @@ toolhead goes on the block.
 
 1. Fix the `Block` to the MGN12 carriage with **4 M3x8** socket head screws.
 2. **Run the first CoreXY belt** in the CoreXY pattern (each belt runs motor -> idlers -> XY joint,
-   the two crossing at the back) and clamp its ends to the `Block` with a `Belt Retainer`. Crimp
-   each belt end with a copper crimp.
+   the two crossing at the back) and clamp its ends to the `Block` with a `Belt Retainer` and
+   **2 M3x6** screws. Crimp each belt end with a copper crimp.
 3. **Cut the second belt to exactly the same length** as the first, run it the same way on the
-   other side, and clamp it with the second `Belt Retainer`.
+   other side, and clamp it with the second `Belt Retainer` and **2 M3x6** screws.
 4. **Tension both belts** with the M3x40 screws in the idler-side tensioners
    ([3.1 Idler Side](frame/idler-side.md)): just tight enough that they don't slip, and both
    equally tight.
