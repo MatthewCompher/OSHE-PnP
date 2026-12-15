@@ -1,8 +1,81 @@
-# 4. Electronics and Wiring
+# 5. Electronics and Wiring
 
-!!! warning "Ongoing"
-    The V3 wiring diagram, power supply rating, wire gauges and port labels are being added.
-    This page lists every connection the configuration expects.
+The power supplies and both control boards hang under the staging plate, on its two 2040
+extrusions. Mains comes in through the AC inlet on the back panel.
+
+!!! danger "Mains wiring"
+    The AC inlet and the power supplies carry mains voltage. Wire them only if you are competent
+    with mains (or have someone check your work): live, neutral and earth on the right terminals,
+    earth connected to both supplies, no bare copper. **Unplug the machine before touching any of
+    it.** See [Safety](../overview/safety.md).
+
+## Parts
+
+**Printed** (`CAD/V3-Active/Electrical/Electronic Mounts/`)
+
+| Qty | Part |
+|---|---|
+| 1 + 2 | `24V PSU Mount 1`, `24V PSU Mount 2 x2` |
+| 1 each | `5V PSU Mount 1`, `5V PSU Mount 2` |
+| 1 | `Arduino Mount` |
+| 1 | `Control Board Mount` (Octopus Pro) |
+
+**Purchased** (links in the [Bill of Materials](bom.md)): the boards and supplies below,
+WAGO 221 lever connectors (**3 x 3-way** for mains, **2 x 5-way** for 5 V), **18 AWG** wire for
+mains and 24 V, thinner wire for signals, ferrules.
+
+**Inserts and fasteners**
+
+| Qty | Part | Where |
+|---|---|---|
+| 16 | M3x8 screw + M3 spring T-nut | 4 per mount into the staging plate 2040s |
+| 8 | M3x10 screw + 8 M3 heat-set inserts | join the two pieces of each PSU mount (4 each) |
+| 2 | M3x8 screw | 5 V supply to its mount |
+| 4 | M4x10 screw | 24 V supply to its mount |
+| 8 | M3x8 screw + 8 M3 heat-set inserts | Arduino and Octopus to their mounts (4 each) |
+
+## Mount the electronics
+
+1. Press the heat-set inserts into the PSU mounts and the two board mounts.
+2. Join each PSU mount's pieces with **4 M3x10** screws.
+3. Fix each mount to the **staging plate's 2040 extrusions** with **4 M3x8** screws into M3 spring
+   T-nuts.
+4. Fix the 5 V supply to its mount with **2 M3x8**, and the 24 V supply with **4 M4x10**.
+5. Fix the Arduino and the Octopus Pro to their mounts, **4 M3x8** each.
+
+## Wiring
+
+![The wired electronics under the staging plate](../assets/wiring/wiring-02.jpg){ width="560" }
+
+**1. Mains to the supplies.** Connect live, neutral and earth from the AC inlet to a distribution
+block (three 3-way WAGOs, one each for live, neutral and earth), then from there to the 24 V
+supply and the 5 V supply. Use **18 AWG** wire, and double-check every terminal.
+
+![Mains from the inlet to the WAGOs and on to both supplies](../assets/wiring/wiring-03.jpg){ width="560" }
+
+**2. 24 V to the Octopus.** Connect the 24 V supply to the Octopus Pro's power input, in **18 AWG**.
+
+![24 V from the supply to the Octopus](../assets/wiring/wiring-04.jpg){ width="560" }
+
+**3. 5 V distribution.** Connect the 5 V supply to two 5-way WAGOs, and from there to the
+Raspberry Pi, the feeder servos (and peel motors) and the frame LEDs. Join this 5 V ground to an
+Uno GND pin (see the rules below).
+
+![5 V from the supply to the WAGOs and on to the Pi, servos and frame LEDs](../assets/wiring/wiring-05.jpg){ width="560" }
+
+**4. Main control board (Octopus Pro).** Connect the X, Y, Z and rotation motors, the solenoid
+valve, the toolhead LEDs and the USB cable to the Pi, as shown and as listed in the
+[pin map](#pin-map). The valve needs the FAN2 jumper on 12 V first ([Pneumatics](pneumatics.md#wiring-the-valve)).
+
+![Octopus Pro connections](../assets/wiring/wiring-06.jpg){ width="520" }
+
+**5. Secondary control board (Arduino Uno).** Connect the feeder servo signals and the frame LED
+data to the Uno's pins (all PWM pins: see the [pin map](#pin-map)), and its USB cable to the Pi.
+The Uno is powered over that USB cable.
+
+![Arduino Uno connections](../assets/wiring/wiring-07.jpg){ width="400" }
+
+**6. Cameras.** Plug both camera USB cables into the Pi.
 
 ## Components
 
@@ -11,14 +84,15 @@
 | BTT Octopus Pro V1.1 (STM32H723) | Klipper main MCU: steppers, valve, toolhead LEDs, fan | Pi (USB) |
 | 4 x TMC5160 drivers | Stepper drivers (SPI), sensorless homing, current limits | Octopus driver slots |
 | Arduino Uno R3 | Second Klipper MCU: **feeder servos**, up-camera ring, frame lights | Pi (USB) |
-| Raspberry Pi 4 (1 GB) | Host: MainsailOS, Klipper, Moonraker, cameras, pnpvision, touchscreen | USB to Octopus, Uno, both cameras, card reader hub |
+| Raspberry Pi 4 (1 GB) | Host: MainsailOS, Klipper, Moonraker, cameras, pnpvision, touchscreen | USB to Octopus, Uno and both cameras (all four ports) |
 | 5" touchscreen (EastRising ER-TFTV050A3) | KlipperScreen | Pi (display + touch) |
 | Steppers | 2 x NEMA 17 (CoreXY), 1 x NEMA 17 (Z), 1 x NEMA 11 (rotation) | Octopus |
 | Down / up camera | Arducam 12MP USB / InnoMaker 720P USB | Pi |
-| Servos | one hobby servo per feeder | Uno signal pins, **separate 5 V supply** |
+| Feeder servos and peel motors | one MG90S-type servo and one N20 peel motor per feeder ([Feeder Hardware](feeders.md)) | servo signal to the Uno; power from the **separate 5 V supply** |
 | Solenoid valve (TAILONZ 3V210-08, **12 V**) | vacuum on/off | Octopus **FAN2**, header jumper set to **12 V** |
-| 24 V supply, fuse | power for the Octopus | Octopus power input |
-| 5 V supply (Mean Well LRS-50-5) | feeder servos, Arduino, lights | servo 5 V rail, Uno, LED strips |
+| 24 V supply | power for the Octopus | Octopus power input |
+| Fuses | mains: the fuse in the AC inlet; 24 V: the **15 A** blade fuses on the Octopus Pro's power inputs | AC inlet; Octopus |
+| 5 V supply (Mean Well LRS-50-5) | Raspberry Pi, feeder servos and peel motors, frame LEDs | Pi 5 V input, servo 5 V rail, LED strips (the Uno is powered over USB from the Pi) |
 
 ## Pin map
 
@@ -35,8 +109,9 @@ From `Software/Klipper/printer.cfg`, `pnp_feeders.cfg` and `LEDS.cfg`.
 | `neopixel leds` | toolhead: LED 1 status, LEDs 2-3 down light | PB10 | |
 | `neopixel up_light` | up-camera ring (6 LEDs) | `uno:PB3` (Uno D11) | |
 | `neopixel frame` | frame strip (44 LEDs) | `uno:PB2` (Uno D10) | |
-| `servo feeder_1` | feeder slot 1 | `uno:PD5` (Uno D5) | the working feeder |
-| `servo feeder_2`, `_3` | feeder slots 2, 3 | `uno:PD6`, `uno:PD3` | not in use |
+| `servo feeder_1` | feeder slot 1 (F1) | `uno:PD3` (Uno D3) | |
+| `servo feeder_2` | feeder slot 2 (F2) | `uno:PD6` (Uno D6) | |
+| `servo feeder_3` | feeder slot 3 (F3) | `uno:PD5` (Uno D5) | |
 
 All TMC5160s share software SPI: SCLK PA5, MOSI PA7, MISO PA6.
 
@@ -65,8 +140,14 @@ All TMC5160s share software SPI: SCLK PA5, MOSI PA7, MISO PA6.
 - **LED noise:** an LED data line next to stepper wires picked up noise and made the down light
   flicker purple, which darkens white features for the camera. Twist a ground wire with the data
   wire, add a 220 - 470 Ω series resistor and a 100 - 1000 µF capacitor across the LED supply.
-- **USB:** the Pi's four ports carry both cameras, the Uno and the Octopus. The SD card reader goes
-  on a USB 3.0 hub on a blue port, together with the up camera - never the Octopus or the Uno, so a
-  hub problem can't drop the Klipper link. Cameras are found by ID, so they can move ports.
-- **Power:** the 24 V line is fused. Don't split leads with tape: use a lever connector, ferrules or
+- **USB:** the Pi's four ports are all in use: both cameras, the Uno and the Octopus. To
+  [load a job from an SD card](../operate/load-jobs.md) you need a USB card reader, and so a USB hub:
+  temporarily move one **camera** onto the hub with the reader, never the Octopus or the Uno, so a
+  hub problem can't drop the Klipper link. Loading jobs is safe even if a camera drops out, but no
+  job can run without both cameras: if one drops, do a
+  [full restart](../help/troubleshooting.md#a-camera-shows-no-signal) before starting a job.
+  Cameras are found by ID, so they can move ports.
+- **Power:** mains is fused at the AC inlet, and the 24 V inputs by the Octopus Pro's plug-in blade fuses (our board came with them fitted; the BIQU listing says the H723 version may ship without, so check yours). Don't split leads with tape: use a lever connector, ferrules or
   a proper splice.
+
+Next: [Pneumatics](pneumatics.md).

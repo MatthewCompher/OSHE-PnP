@@ -2,14 +2,12 @@
 
 ## Ongoing (being written or built now)
 
-- **V3 CAD**: native CAD files, the V3 toolhead and `PnP_Full_Assembly_V3.step` in the repository
 - **V3 bill of materials**: remaining links and prices (see [Bill of Materials](../build/bom.md))
 - **Step-by-step V3 build guide**: the frame, gantry and staging plate are written; the toolhead,
-  belts and wiring guides are still to come
-- **V3 wiring diagram**, power supply rating and wire gauges
+  belts, panels and wiring pages are being written from the team's manuals
+- **V3 wiring diagram** (the wiring guide is photo-based) and wire gauges throughout
 - **Port and cable labels** on the machine
 - **Photos** of the V3 machine in these docs
-- **Merge** the V3 work into [OSHE-Github/OSHE-PnP](https://github.com/OSHE-Github/OSHE-PnP)
 
 ## Next improvements
 

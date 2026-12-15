@@ -3,19 +3,26 @@
 What V3 can't do yet, or does with a caveat. Each item is also on the [Roadmap](../project/roadmap.md).
 
 ## Feeders
-!!! note "Updated December 2026"
-    All three feeders now run; the open feeder problems are on [Start Here](../start-here.md#open-problems).
+These are limits of **the feeders we built** (our modification of the 0816 feeder), not of the
+machine: the software can drive more feeders, or a different feeder design
+([Using other feeders](../feeders/index.md#more-feeders-or-a-different-feeder)). Details and what
+has been tried: [Start Here](../start-here.md#open-problems).
 
-- **(November) One working feeder (F1).** Feeders 2 and 3 were built but abandoned for this release: one
-  servo stripped its gears, and the other feeder's lever did not reliably catch and release the
-  tape holes. Jobs place one package type (0603 resistors on F1); other packages can be loaded by
-  hand with the job's **No feeders** option.
-- The feeder stroke is a plain 400 ms out / 400 ms back. Faster or ramped strokes bounced parts
-  out of the pocket.
-- Each feed waits for the servo (it does not overlap with motion yet).
+- **This build has three feeders.** More can be added (see the link above); until then, other
+  packages need a tape swap ([Changing the tape](../feeders/loading-tape.md#changing-the-tape)) or
+  hand-loading with the job's **No feeders** option.
+- **The cameras could drop off USB while our feeder F1 was working.** Only a power cycle brought them
+  back; the cause was not found. F1 is now out of service (unplugged 2026-12-14).
+- **0402 feeding isn't reliable.** 0402s place fine with the N045 tip, but the feeders don't present
+  them reliably (parts thrown out of the pocket, or the claw missing the sprocket hole).
+- **The claws sometimes miss the sprocket hole** and need pressing down by hand.
+- **Each feed blocks:** the head waits about 0.8 s at the pick spot while the servo strokes.
+- Our feeder design is licensed **CC BY-NC 4.0** (non-commercial), unlike the rest of the hardware
+  ([Contributing and License](../project/contributing.md#license)). A commercial build needs a
+  different feeder.
 
 ## Parts and accuracy
-- Tested on **0603 and 0805 resistors** with the N08 tip. Other packages are in the tables but
+- Tested on **0603 and 0805** parts with the N08 tip (0402s placed with the N045 tip, not yet reliable to feed). Other packages are in the tables but
   not proven.
 - Rotations at 45° landed about 4 - 5° short in early tests (0°/90° are within ±1°). Chip parts
   self-align in reflow; a correction can be added.

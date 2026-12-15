@@ -8,7 +8,7 @@ The master copies of everything Klipper and KlipperScreen read. Full explanation
 |---|---|---|
 | `printer.cfg` | `~/printer_data/config/` | MCUs (Octopus Pro + Uno), CoreXY, steppers, homing override, limits, valve, `VISION_HOME`; includes the files below |
 | `pnp_hmi.cfg` | `~/printer_data/config/` | touchscreen / Mainsail macros: `RUN_JOB`, `PNP_*` buttons, job state (`_PNP_STATE`), `PNP_IMPORT_JOBS`, safe PAUSE/RESUME/CANCEL, idle timeout |
-| `pnp_feeders.cfg` | `~/printer_data/config/` | feeder servos on the Uno (slot 1 D5, 2 D6, 3 D3), `FEEDER_TOGGLE`, `FEEDER_SET` |
+| `pnp_feeders.cfg` | `~/printer_data/config/` | feeder servos on the Uno (slot 1 D3, 2 D6, 3 D5), `FEEDER_TOGGLE`, `FEEDER_SET` |
 | `LEDS.cfg` | `~/printer_data/config/` | toolhead LEDs, up-camera ring, frame strip and their effects (needs `klipper-led_effect`) |
 | `KlipperScreen_pnp.conf` | paste into `~/printer_data/config/KlipperScreen.conf`, **above** `#~# --- Do not edit below this line` | the **Pick & Place** touchscreen menu (Job, EMERGENCY STOP, Vision home, ...) |
 | `klipperscreen/pnp_job.py` | **link** into `~/KlipperScreen/panels/` | the touchscreen **Job page** |
@@ -28,6 +28,9 @@ cp ~/OSHE-PnP/Software/Klipper/pnp_hmi.cfg ~/printer_data/config/pnp_hmi.cfg
 
 then `FIRMWARE_RESTART` in the Mainsail console. "Unknown command PNP_..." on the touchscreen
 almost always means this step was missed.
+
+No internet on the Pi? Copy the changed file from a computer with `scp` straight into
+`~/printer_data/config/` (see [pnpvision/README.md](../pnpvision/README.md#updating-the-pi)).
 
 ## First-time setup (new Pi)
 

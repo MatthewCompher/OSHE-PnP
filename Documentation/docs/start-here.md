@@ -12,7 +12,7 @@ disagrees with an older page in these docs, this page is newer.
     on the feeder side: **the cameras sometimes disconnect from the Pi while feeder F1 is
     working**, and **0402 parts don't feed reliably**. 0402s have been placed (with the N045 tip),
     but the feeders can't present them reliably. Feeders F2 and F3 with 0805 / 0603 parts on the
-    N08 tip work.
+    N08 tip work; F1 is out of service on this machine (unplugged 2026-12-14).
 
 ## What works
 
@@ -26,14 +26,14 @@ disagrees with an older page in these docs, this page is newer.
 | Touchscreen jobs, SD / USB job loading, emergency stop | working |
 | Event log and reports (`pnpvision report`) | working |
 | Feeders F2 and F3 with 0805 / 0603 | working: 8 / 8 and 17 / 17 test picks on Dec 12, 6 / 6 placed on Dec 11 |
-| Feeder F1 with 0805 | picks fine (17 / 17), but see [camera drops](#1-cameras-disconnect-while-f1-is-working) |
+| Feeder F1 | out of service (servo failed, unplugged 2026-12-14); before that it picked 0805 fine (17 / 17) but caused [camera drops](#1-cameras-disconnect-while-f1-is-working) |
 | 0402 parts | placed on a board with the N045 tip (Dec 11); feeding them is not reliable: see [0402](#2-0402-placing-works-feeding-isnt-reliable) |
 
 ## Machine state (2026-12-14)
 
 | | |
 |---|---|
-| **F1** (slot 1, Uno D3) | unused (its 0805 tape moved to F2) |
+| **F1** (slot 1, Uno D3) | **out of service**: its servo malfunctioned and F1 was unplugged on 2026-12-14. Use F2 and F3 |
 | **F2** (slot 2, Uno D6) | 0805 ferrite beads (Murata BLM21A12), moved from F1 on 2026-12-14; teach it for 0805 with the N08 tip after the swap ([Changing the tape](feeders/loading-tape.md#changing-the-tape)) |
 | **F3** (slot 3, Uno D5) | 0603 resistors, taught with the N08 tip |
 | Nozzle tip | **N08** (0603 and 0805). 0402 uses **N045** |
@@ -41,15 +41,11 @@ disagrees with an older page in these docs, this page is newer.
 | USB | both cameras in the Pi's black (USB 2) ports; Uno and Octopus in the blue (USB 3) ports; no hub |
 | Board | the test board on the plate was emptied |
 
-**Pi-only settings.** The Pi's copy of `Software/pnpvision/config.toml` has two package edits
-that are not in the repository: `[packages."R_0402_1005Metric"]` with `tip = "N045"` and
-`flip_check = false`, and `[packages."R_0805_2012Metric"]` with `flip_check = false`. Copy them into
-the repository (watch for duplicate sections) before you overwrite the Pi's file.
+**Settings.** The repository's `Software/pnpvision/config.toml` matches the Pi's as of 2026-12-14:
+0402 on the N045 tip, the flip check off for 0402 and 0805, slower touch and release Z
+(300 mm/min) and longer vacuum waits (400 / 400 ms) than the November acceptance runs.
 
-**Updating the Pi.** The Pi has no internet of its own (it gets it through the laptop's internet
-connection sharing). Its pnpvision files were copied over with `scp`, so `git status` there shows
-modified files. To update it from GitHub:
-`git checkout -- Software/pnpvision/pnpvision && git pull` (keep `config.toml` and `calibration/`).
+**Updating the Pi.** On school Wi-Fi the Pi had no internet, so `git pull` doesn't work there: either give it internet (Ethernet to a network with internet, or a phone hotspot), or copy the changed files from a computer with `scp` ([Updating](software/updating.md)). On 2026-12-14 the pnpvision code was updated that way; the Pi's git still shows those files as modified, which is expected.
 
 ## Running the machine
 

@@ -1,7 +1,7 @@
 # Safety
 
-The machine moves fast (up to 400 mm/s in a job), runs on 24 V and uses compressed air. Read this
-page before you power it on.
+The machine moves fast (up to 400 mm/s in a job), is wired to mains power, runs on 24 V and 5 V
+inside, and uses compressed air. Read this page before you power it on.
 
 ## Emergency stop
 
@@ -42,7 +42,8 @@ Approach: ISO 12100 style. For each hazard, first design it out, then guard or l
 | Nozzle moving down | toolhead | Z speed capped at 50 mm/s in Klipper; Z range limited to 0 - 51 mm; pnpvision lifts to a safe height before any X/Y move |
 | Unexpected motion after power loss | whole machine | Klipper needs homing after every power-up; a job never resumes by itself |
 | Unexpected motion from the network | whole machine | Moonraker trusts the local network: connect it only to a network you trust; a running job blocks other machine buttons |
-| Electrical (24 V, mains supply) | electronics enclosure | Electronics enclosed; 24 V line fused; switch off and unplug before opening |
+| Electric shock (mains) | AC inlet, mains connectors, power supply terminals | Mains enters through a fused, earthed AC inlet; the earth wire goes to both power supplies; mains connections in lever connectors, kept away from moving parts and covered by the panels; **unplug before touching anything** |
+| Electrical (24 V, 5 V) | power supplies, Octopus, wiring | 24 V protected by the Octopus 15 A blade fuses; low-voltage wiring kept apart from mains; switch off and unplug before working on it |
 | Compressed air (about 70 psi) | compressor, tubing, valve, venturi | The valve closes on power loss or any Klipper fault (`shutdown_value: 0`); switch the compressor off and bleed the line before disconnecting tubing |
 | Noise (hearing) | compressor, venturi exhaust | compressor placed away from the operator; silencer on the venturi exhaust; **hearing protection for extended use** or above 85 dBA |
 | Heat | stepper drivers | No heaters on the machine; drivers run at 0.5 - 1.0 A, well below the TMC5160 limits; board fan output (FAN0) |
@@ -55,7 +56,12 @@ Approach: ISO 12100 style. For each hazard, first design it out, then guard or l
   (other PnP buttons refuse to start).
 - Before jogging by hand, lift the nozzle to Z 30 or higher (a smaller number) - the reject bin
   (15 mm), datum (11 mm) and PCB mounts (8 - 10 mm) stick up from the plate.
-- Switch off and unplug the supply before maintenance; switch off the compressor and bleed the air.
+- **Unplug the machine before opening or touching the electronics.** Switching off is not enough
+  while the mains connectors are exposed.
+- **Mains wiring** (the AC inlet to the power supplies) should be done or checked by someone
+  competent with mains: correct live, neutral and earth terminals, earth connected, no bare
+  copper. If you leave the side and back panels off, cover the mains side some other way.
+- Switch off the compressor and bleed the air before maintenance.
 - **Wear hearing protection** (ear plugs or muffs) during extended runs; for a short job near a
   quiet compressor it is optional - measure if unsure.
 - Use eye protection when working on pressurized tubing. No other PPE is needed.

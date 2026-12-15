@@ -39,12 +39,8 @@ screws, 2 into each of the four corners.
 
 ## Belts
 
-!!! warning "Ongoing"
-    Belt routing and tensioning photos are still to come. Two GT2 6 mm belts run in the CoreXY
-    pattern (each belt goes motor -> idlers -> XY joint, crossing at the back), each end held by a
-    copper crimp (4 in all). Tension them with the M3x40 screws in the idler-side tensioners: both
-    belts equally tight, firm but not over-tight. Then move the carriage by hand (motors
-    unplugged) over the whole area: it must glide without tight spots.
+The two CoreXY belts are fitted with the toolhead's carriage block: see
+[4. Toolhead › Mount it on the gantry](../toolhead.md#mount-it-on-the-gantry).
 
 ## Up camera
 
@@ -74,8 +70,7 @@ socket head screws and **4 M3 hex nuts**.
     Visual homing and every camera calibration use datum dot 0 as the origin. If the datum moves,
     redo [Calibration](../../calibration/index.md) from step 2.
 
-!!! note "Coming"
-    Optional TPU feet for the four legs will be added with their files.
+**Optional feet:** print 4 `Electrical/Misc/TPU Foot` in TPU and fit one under each leg.
 
 ## Touchscreen
 
@@ -103,14 +98,6 @@ screws into **4 M5 T-nuts**.
 
 ## Toolhead
 
-!!! warning "Ongoing: its own guide is coming"
-    The V3 toolhead is based on the LumenPnP design: a holder for Samsung CP40 nozzle tips, turned
-    by a NEMA 11 stepper through a rotary pneumatic fitting, plus the down camera and three LEDs.
-    Until its guide is ready:
+The toolhead has its own page: [4. Toolhead](../toolhead.md).
 
-    1. Assemble the nozzle holder and rotation motor.
-    2. Mount the down camera (Arducam 12MP USB, M12 lens) so it looks straight down, about
-       11.5 mm above a PCB.
-    3. Attach the toolhead to the X carriage and the Z stage. Start with the **N08** tip.
-
-Next: [Electronics and wiring](../electronics.md).
+Next: [Toolhead](../toolhead.md).

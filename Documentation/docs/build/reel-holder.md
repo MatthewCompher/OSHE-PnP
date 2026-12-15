@@ -1,4 +1,4 @@
-# 7. Reel Holder
+# 9. Reel Holder
 
 The reel holder stores the component reels that supply the [tape feeders](feeders.md). It sits on
 the table in front of the machine: the reels stand upright on two PVC pipes, separated by printed

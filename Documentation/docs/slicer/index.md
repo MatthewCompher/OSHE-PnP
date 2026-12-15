@@ -47,7 +47,7 @@ and parts you **exclude** in pnpslice, stay in the job file flagged to be skippe
 
     Double-click **`pnpslice.exe`**: nothing to install. Build it once with
     `Software/Slicer/build_exe.ps1` (it lands in `Software/Slicer/dist/`), or download it from the
-    repository's **Releases** if it's attached there.
+    [v3.0 release page](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0).
 
     It opens the board you used last; dropping a `.kicad_pcb` file onto `pnpslice.exe` opens that
     board instead. The first start takes a few seconds while it unpacks.

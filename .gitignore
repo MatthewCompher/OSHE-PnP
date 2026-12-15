@@ -34,3 +34,8 @@ Software/pnpvision/jobs/*-usb.job.json
 # Claude Code session settings (local preview config etc.): personal, never commit
 .claude/
 Software/Slicer/tests/fixtures/Test PCB/.history/
+
+# Master assembly: commit the zipped STEP only. The raw STEP (~96 MB) and the Fusion archive
+# (~118 MB, over GitHub's 100 MB limit) go on the GitHub Release instead.
+CAD/V3-Active/Master Assembly/*.step
+CAD/V3-Active/Master Assembly/*.f3z
