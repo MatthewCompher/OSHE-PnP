@@ -7,7 +7,7 @@ All files are STEP; open them in your slicer (or any CAD program) and export wha
 
 | Setting | Value |
 |---|---|
-| Material | **PLA** unless a part says otherwise. **PETG** for the upper and lower motor mounts |
+| Material | **PLA** for everything works. **PETG is recommended for the parts that hold motors**: the XY motor mounts (`Upper` and `Lower Motor mount` A and B) and the toolhead's `Main Body` and `Motor Block`. They shouldn't get hot, but if a motor ever did, PETG wouldn't soften |
 | Layer height | 0.2 mm |
 | Walls | 2 or more |
 | Infill | 12 % gyroid |
@@ -33,7 +33,7 @@ unless the table says differently.
 | `Framing/Frame Leg Spacer` | 4 | one per leg |
 | `Framing/Framing 4040 Spacer` | 4 | optionally make one of them `Framing 4040 Spacer Logo` (cosmetic): front left, on the B idler leg |
 | `Framing/TOP idler A`, `TOP idler B` | 1 set each | `Top Tensioner Mount`, `Upper Idler`, `Lower Idler`, `Tensioner`: the two **front** corners |
-| `Framing/TOP motor A`, `TOP motor B` | 1 set each | `Top Motor Frame`, plus `Upper Motor mount` and `Lower Motor mount` in **PETG**: the two **back** corners |
+| `Framing/TOP motor A`, `TOP motor B` | 1 set each | `Top Motor Frame`, plus `Upper Motor mount` and `Lower Motor mount` (PETG recommended): the two **back** corners |
 
 ### CoreXY gantry
 | File | Qty | Notes |

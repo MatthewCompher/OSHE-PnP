@@ -17,7 +17,8 @@ purchased part in the [Bill of Materials](../bom.md).
 
 ## Before you start
 
-- **Material:** all printed parts are PLA unless a step says otherwise (the motor mounts are PETG).
+- **Material:** PLA works for every part; PETG is recommended for the XY motor mounts (Motor Side),
+  in case a motor ever runs hot.
 - **Set aside 8 M5x50 socket head screws.** They join the gantry to the frame at the very end.
 - **Tools:** metric hex keys, a **rubber mallet** (the dovetailed leg parts are a tight fit), and a
   **soldering iron** for the heat-set inserts.

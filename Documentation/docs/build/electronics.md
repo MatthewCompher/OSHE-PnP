@@ -11,7 +11,7 @@
 | BTT Octopus Pro V1.1 (STM32H723) | Klipper main MCU: steppers, valve, toolhead LEDs, fan | Pi (USB) |
 | 4 x TMC5160 drivers | Stepper drivers (SPI), sensorless homing, current limits | Octopus driver slots |
 | Arduino Uno R3 | Second Klipper MCU: **feeder servos**, up-camera ring, frame lights | Pi (USB) |
-| Raspberry Pi 4 (1 GB) | Host: MainsailOS, Klipper, Moonraker, cameras, pnpvision, touchscreen | USB to Octopus, Uno, both cameras, card reader hub |
+| Raspberry Pi 4 (1 GB) | Host: MainsailOS, Klipper, Moonraker, cameras, pnpvision, touchscreen | USB to Octopus, Uno and both cameras (all four ports) |
 | 5" touchscreen (EastRising ER-TFTV050A3) | KlipperScreen | Pi (display + touch) |
 | Steppers | 2 x NEMA 17 (CoreXY), 1 x NEMA 17 (Z), 1 x NEMA 11 (rotation) | Octopus |
 | Down / up camera | Arducam 12MP USB / InnoMaker 720P USB | Pi |
@@ -67,8 +67,12 @@ All TMC5160s share software SPI: SCLK PA5, MOSI PA7, MISO PA6.
 - **LED noise:** an LED data line next to stepper wires picked up noise and made the down light
   flicker purple, which darkens white features for the camera. Twist a ground wire with the data
   wire, add a 220 - 470 Ω series resistor and a 100 - 1000 µF capacitor across the LED supply.
-- **USB:** the Pi's four ports carry both cameras, the Uno and the Octopus. The SD card reader goes
-  on a USB 3.0 hub on a blue port, together with the up camera - never the Octopus or the Uno, so a
-  hub problem can't drop the Klipper link. Cameras are found by ID, so they can move ports.
+- **USB:** the Pi's four ports are all in use: both cameras, the Uno and the Octopus. To
+  [load a job from an SD card](../operate/load-jobs.md) you need a USB card reader, and so a USB hub:
+  temporarily move one **camera** onto the hub with the reader, never the Octopus or the Uno, so a
+  hub problem can't drop the Klipper link. Loading jobs is safe even if a camera drops out, but no
+  job can run without both cameras: if one drops, do a
+  [full restart](../help/troubleshooting.md#a-camera-shows-no-signal) before starting a job.
+  Cameras are found by ID, so they can move ports.
 - **Power:** mains is fused at the AC inlet, and the 24 V inputs by the Octopus Pro's plug-in blade fuses (our board came with them fitted; the BIQU listing says the H723 version may ship without, so check yours). Don't split leads with tape: use a lever connector, ferrules or
   a proper splice.

@@ -55,7 +55,7 @@ Slots are counted left to right from the front; slot 1 is the feeder against the
 
 | Slot | Uno pin | Stroke | State |
 |---|---|---|---|
-| F1 | D3 (`uno:PD3`) | 105° | works with 0805; linked to camera drops, see [Start Here](../start-here.md#1-cameras-disconnect-while-f1-is-working) |
+| F1 | D3 (`uno:PD3`) | 105° | **out of service on our machine** (servo failed, unplugged 2026-12-14); it was linked to the [camera drops](../start-here.md#1-cameras-disconnect-while-f1-is-working) |
 | F2 | D6 (`uno:PD6`) | 105° | works with 0805; claw needs help with 0402 tape, see [Start Here](../start-here.md#2-0402-placing-works-feeding-isnt-reliable) |
 | F3 | D5 (`uno:PD5`) | 90° | works with 0603 |
 

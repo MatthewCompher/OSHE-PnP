@@ -206,7 +206,7 @@ Any PLA and PETG work. The team used **matte black PLA** for the look.
 | Material | Used for | Price | Example |
 |---|---|---|---|
 | PLA (matte preferred) | almost every printed part | about $15 to $20 per 1 kg roll with spool, about $14 for a refill | [Polymaker PLA Matte, black](https://a.co/d/07D927Om), $18 |
-| PETG | the upper and lower motor mounts, the toolhead main body and motor block | about $16 per roll | [Elegoo PETG HF, black](https://a.co/d/03k5rzu0), $16 |
+| PETG (recommended) | the parts that hold motors: XY motor mounts (upper and lower, A and B), toolhead Main Body and Motor Block | about $16 per roll | [Elegoo PETG HF, black](https://a.co/d/03k5rzu0), $16 |
 | TPU (optional) | the four feet | | |
 
 How much a full machine uses hasn't been measured. To be safe, buy **at least 3 rolls of PLA**,

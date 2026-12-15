@@ -4,7 +4,8 @@ No Wi-Fi or laptop needed: carry the job on an SD card or USB stick.
 
 1. On your computer, **Export job...** from pnpslice straight onto the SD card or stick. Any
    folder works: the machine looks in the card's top folder and one folder down.
-2. Put the card in the **USB card reader** on the machine (or plug in the stick).
+2. Put the card in a **USB card reader** on the machine (or plug in the stick). The Pi's USB ports
+   are all in use, so this needs a hub: see [USB](../build/electronics.md#wiring-rules-we-learned).
 3. Touchscreen -> **Pick & Place -> Job -> Load jobs from SD card / USB stick**.
 4. The status line says **"USB: loaded 1 job (...). You can remove the card."** and the job appears
    in the list within a second.

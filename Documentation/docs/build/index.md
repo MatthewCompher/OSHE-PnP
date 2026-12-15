@@ -21,7 +21,7 @@ This section takes you from a donor Ender 3 to a machine ready for [Software Set
 ## Before you start
 
 ### Tools
-- Metric hex keys (M3, M5 hardware; 1.5 mm for set screws) and a metric wrench set
+- Metric hex keys for M2, M2.5, M3, M4 and M5 screws (and 1.5 mm for set screws), and a metric wrench set
 - Needle-nose pliers, wire strippers, a ratcheting crimper for small terminals and a ferrule crimper (examples in the [Bill of Materials](bom.md#tools))
 - Soldering iron (heat-set inserts, LED wiring)
 - A 3D printer for large parts (tested: Bambu Lab A1, Prusa CORE One, Voron 2.4)
@@ -33,9 +33,10 @@ This section takes you from a donor Ender 3 to a machine ready for [Software Set
 - Using a terminal over SSH (the setup commands are all written out)
 
 ### Materials
-- A Creality Ender 3 (a broken one is fine): extrusion, motors, belts, pulleys, hardware
-- PETG for structural parts and motor mounts, PLA for the rest
-- M3/M4/M5 T-nuts and screws, heat-set inserts
+- A Creality Ender 3 (a broken one is fine): most of the extrusion, the motors and pulleys, the
+  24 V power supply and hardware ([teardown](teardown.md))
+- Filament: PLA for everything; PETG recommended for the parts that hold motors
+- M3 and M5 spring T-nuts, M2 to M5 screws, M2 and M3 heat-set inserts
 - Everything else (electronics, cameras, rails, bearings, pneumatics, fasteners): see the [Bill of Materials](bom.md)
 
 ## Where the files are

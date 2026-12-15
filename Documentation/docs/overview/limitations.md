@@ -11,8 +11,8 @@ has been tried: [Start Here](../start-here.md#open-problems).
 - **This build has three feeders.** More can be added (see the link above); until then, other
   packages need a tape swap ([Changing the tape](../feeders/loading-tape.md#changing-the-tape)) or
   hand-loading with the job's **No feeders** option.
-- **The cameras can drop off USB while feeder F1 is working.** Only a power cycle brings them back.
-  The cause is not found yet.
+- **The cameras could drop off USB while our feeder F1 was working.** Only a power cycle brought them
+  back; the cause was not found. F1 is now out of service (unplugged 2026-12-14).
 - **0402 feeding isn't reliable.** 0402s place fine with the N045 tip, but the feeders don't present
   them reliably (parts thrown out of the pocket, or the claw missing the sprocket hole).
 - **The claws sometimes miss the sprocket hole** and need pressing down by hand.

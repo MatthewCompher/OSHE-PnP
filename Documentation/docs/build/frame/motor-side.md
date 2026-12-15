@@ -21,7 +21,7 @@ Build side **A** first, then repeat for **B**.
 | Qty | Part |
 |---|---|
 | 1 | `Top Motor Frame` (PLA) |
-| 1 each | `Upper Motor mount`, `Lower Motor mount` (**PETG**) |
+| 1 each | `Upper Motor mount`, `Lower Motor mount` (PETG recommended) |
 | 6 | flanged ball bearing F695-2RS |
 | 6 | M5 washer |
 | 2 | M5x30 button head screw |

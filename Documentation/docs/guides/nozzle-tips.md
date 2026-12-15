@@ -4,8 +4,8 @@ The toolhead takes **Samsung CP40** nozzle tips. They pull straight off and push
 
 | Tip | Approx. bore | Used for |
 |---|---|---|
-| N045 | 0.45 mm | 0201 |
-| N08 | 0.8 mm | 0402, 0603, 0805 (**default**) |
+| N045 | 0.45 mm | 0402 and smaller (0201) |
+| N08 | 0.8 mm | 0603, 0805 (**default**) |
 | N14 | 1.4 mm | 1206 |
 | N24 | 2.4 mm | SOIC-8 |
 | N400, N750 | 4.0, 7.5 mm | larger parts |

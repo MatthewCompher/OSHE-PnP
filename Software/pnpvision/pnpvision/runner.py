@@ -239,8 +239,9 @@ def run_job(job, pose, ms, mr, up_inspect, rotator, feeders, tips, packages=None
             # camera dropped out (2026-12-11: 'NO SIGNAL' read as an empty nozzle and the part was
             # dropped on the camera). Keep the vacuum on and wait for the operator.
             lift(mr, feedrate=zf["lift"])
-            a = user_ask("  UP CAMERA GIVES NO PICTURE (NO SIGNAL). Any part stays on the nozzle. Check "
-                         "the camera (Mainsail view / USB cable), then Enter to look again, or q to stop: ")
+            a = user_ask("  UP CAMERA GIVES NO PICTURE (NO SIGNAL). Any part stays on the nozzle. A dropped "
+                         "camera usually only comes back with a full restart (Shutdown, switch off at "
+                         "the back, on again): q to stop the job, or Enter to look once more: ")
             if str(a).strip().lower() == "q":
                 raise JobError("stopped: the up camera gave no picture. A part may still be on the "
                                "nozzle with the vacuum on: hold a hand under it and run VALVE_OFF")

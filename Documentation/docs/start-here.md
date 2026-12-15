@@ -12,7 +12,7 @@ disagrees with an older page in these docs, this page is newer.
     on the feeder side: **the cameras sometimes disconnect from the Pi while feeder F1 is
     working**, and **0402 parts don't feed reliably**. 0402s have been placed (with the N045 tip),
     but the feeders can't present them reliably. Feeders F2 and F3 with 0805 / 0603 parts on the
-    N08 tip work.
+    N08 tip work; F1 is out of service on this machine (unplugged 2026-12-14).
 
 ## What works
 
@@ -26,14 +26,14 @@ disagrees with an older page in these docs, this page is newer.
 | Touchscreen jobs, SD / USB job loading, emergency stop | working |
 | Event log and reports (`pnpvision report`) | working |
 | Feeders F2 and F3 with 0805 / 0603 | working: 8 / 8 and 17 / 17 test picks on Dec 12, 6 / 6 placed on Dec 11 |
-| Feeder F1 with 0805 | picks fine (17 / 17), but see [camera drops](#1-cameras-disconnect-while-f1-is-working) |
+| Feeder F1 | out of service (servo failed, unplugged 2026-12-14); before that it picked 0805 fine (17 / 17) but caused [camera drops](#1-cameras-disconnect-while-f1-is-working) |
 | 0402 parts | placed on a board with the N045 tip (Dec 11); feeding them is not reliable: see [0402](#2-0402-placing-works-feeding-isnt-reliable) |
 
 ## Machine state (2026-12-14)
 
 | | |
 |---|---|
-| **F1** (slot 1, Uno D3) | unused (its 0805 tape moved to F2) |
+| **F1** (slot 1, Uno D3) | **out of service**: its servo malfunctioned and F1 was unplugged on 2026-12-14. Use F2 and F3 |
 | **F2** (slot 2, Uno D6) | 0805 ferrite beads (Murata BLM21A12), moved from F1 on 2026-12-14; teach it for 0805 with the N08 tip after the swap ([Changing the tape](feeders/loading-tape.md#changing-the-tape)) |
 | **F3** (slot 3, Uno D5) | 0603 resistors, taught with the N08 tip |
 | Nozzle tip | **N08** (0603 and 0805). 0402 uses **N045** |

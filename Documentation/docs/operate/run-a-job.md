@@ -22,17 +22,21 @@
 2. Check the details: parts to place, which feeder holds each package (a package with **NO
    FEEDER** is skipped unless **No feeders** is on), the estimate.
 3. Options: **Align first** on (recommended), **No feeders** off, **Dry run** off.
-4. **Start** -> confirm. The nozzle must be empty and the up light on.
+4. **Start** -> confirm. The nozzle must be empty, the up light on, and both cameras showing a
+   picture (a camera on **NO SIGNAL** needs a [full restart](../help/troubleshooting.md#a-camera-shows-no-signal) first).
 
 ## What the machine does
 
-1. **Vision home** if needed.
-2. **Align**: the down camera visits pads A, B, C, fits the board's position and rotation, and
+1. **Camera check**: it switches the up light on and takes a picture with each camera. If either
+   gives no picture (NO SIGNAL), the job doesn't start: do a
+   [full restart](../help/troubleshooting.md#a-camera-shows-no-signal).
+2. **Vision home** if needed.
+3. **Align**: the down camera visits pads A, B, C, fits the board's position and rotation, and
    reports the worst pad error. (Not counted in parts-per-hour.)
-3. For each part: feed, pick, check over the up camera, turn, place.
-4. Rejects (wrong size, empty nozzle, on its side, upside down) go to the reject bin, and the part
+4. For each part: feed, pick, check over the up camera, turn, place.
+5. Rejects (wrong size, empty nozzle, on its side, upside down) go to the reject bin, and the part
    is picked again - up to 3 tries, then the job stops and asks you.
-5. At the end: placed / failed and parts per hour, on the screen and in `results/job_<time>.json`.
+6. At the end: placed / failed and parts per hour, on the screen and in `results/job_<time>.json`.
 
 ## During the job
 
