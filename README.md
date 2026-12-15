@@ -1,6 +1,6 @@
 # OSHE Pick and Place (V3)
 
-![Project State](https://img.shields.io/badge/State-Functional_Prototype-yellow)
+[![Project State](https://img.shields.io/badge/State-Complete%20%28Fall%202026%29-brightgreen)](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0)
 ![Software License](https://img.shields.io/badge/Software-GNU%20GPL%20v3-blue)
 ![Hardware License](https://img.shields.io/badge/Hardware-CERN--OHL--S%20v2-green)
 ![Docs License](https://img.shields.io/badge/Docs-CC%20BY--SA%204.0-lightgrey)
@@ -22,8 +22,10 @@ students of the **[Open Source Hardware Enterprise (oshe.io)](https://oshe.io)**
 Technological University, so that small labs and hobbyists can assemble boards without an
 industrial machine.
 
-**Project state: functional prototype (Fall 2026).** The machine runs complete jobs from its
-touchscreen. The full build guide (frame, toolhead, wiring, pneumatics, panels, feeders), the bill of
+**Project state: complete (Fall 2026), released as V3.0.** The physical design and the software
+are complete, and the machine meets its specifications with **0603 and 0805** parts, running whole
+jobs from its touchscreen. Smaller parts (0402) and other packages need more testing, and the tape
+feeders are the least reliable part. The full build guide (frame, toolhead, wiring, pneumatics, panels, feeders), the bill of
 materials and the CAD are written and released as [v3.0](https://github.com/OSHE-Github/OSHE-PnP/releases/tag/v3.0);
 what's left is in [What's still missing](#-whats-still-missing).
 

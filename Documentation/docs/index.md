@@ -40,8 +40,11 @@ Made by students of the **Open Source Hardware Enterprise** at Michigan Technolo
 <figcaption>Placing parts on a test board at real speed.</figcaption>
 </figure>
 
-!!! info "Project state: functional prototype (V3, Fall 2026)"
-    The machine runs complete jobs from the touchscreen: feeder, pick, camera check, place.
+!!! info "Project state: complete (Fall 2026), released as V3.0"
+    The physical design and the software are complete, and the machine meets its specifications
+    with **0603 and 0805** parts, running whole jobs from the touchscreen (feeder, pick, camera
+    check, place). Smaller parts (0402) and other packages need more testing, and the tape feeders
+    are the least reliable part ([Known Limitations](overview/limitations.md)).
     The full build guide, from printing to wiring, and the bill of materials are written.
 
 ## How a board gets made
