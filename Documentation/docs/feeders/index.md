@@ -15,7 +15,7 @@ forward by one pocket, so the next part sits under the pick spot.
 - **Power:** a separate 5 V supply for the servos and peel motors, with its ground joined to the Uno
   ([wiring rules](../build/electronics.md#wiring-rules-we-learned)).
 
-Building one: [6. Feeder Hardware](../build/feeders.md).
+Building one: [8. Feeder Hardware](../build/feeders.md).
 
 These pages document the feeder **we** built. Its weak points (claws that sometimes miss the
 sprocket hole, unreliable 0402 feeding) come from this design, not from the machine. The reels sit in the

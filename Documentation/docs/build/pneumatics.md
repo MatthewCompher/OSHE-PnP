@@ -1,4 +1,4 @@
-# 5. Pneumatics
+# 6. Pneumatics
 
 The nozzle vacuum comes from compressed air: a tank compressor feeds a solenoid valve, and the
 valve switches the air to a venturi vacuum generator, which pulls the vacuum at the nozzle. The
@@ -68,3 +68,5 @@ Links, prices and what to look for in a compressor are in the [Bill of Materials
 
 !!! tip "Before disconnecting any tubing"
     Switch the compressor off and open the valve (`VALVE_ON`) to bleed the pressure.
+
+Next: [Panels](panels.md).

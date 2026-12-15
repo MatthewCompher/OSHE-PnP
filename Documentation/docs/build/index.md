@@ -2,21 +2,21 @@
 
 This section takes you from a donor Ender 3 to a machine ready for [Software Setup](../software/index.md).
 
-!!! warning "Ongoing: parts of the V3 build guide"
-    The [frame and motion](frame/index.md) guide (with hardware counts and pictures) and the
-    [bill of materials](bom.md) are written. The **toolhead** guide, the **belt routing** and the
-    **wiring diagram** are still being written.
+Each page lists the parts, inserts and fasteners it needs, so you can gather them before you start
+that sub-assembly. Everything is also in the [Bill of Materials](bom.md).
 
 ## Order
 
 1. [Print the parts](printing.md)
 2. [Take apart the Ender 3](teardown.md)
 3. [Frame and motion](frame/index.md): legs, CoreXY gantry, staging plate, up camera, touchscreen
-4. [Electronics and wiring](electronics.md)
-5. [Pneumatics](pneumatics.md)
-6. [Feeder hardware](feeders.md)
-7. [Reel holder](reel-holder.md)
-8. Then: [Software Setup](../software/index.md) and [Calibration](../calibration/index.md)
+4. [Toolhead](toolhead.md): Z axis, rotation motor, down camera; mounting it and the CoreXY belts
+5. [Electronics and wiring](electronics.md): mounting the boards and supplies, then wiring
+6. [Pneumatics](pneumatics.md)
+7. [Panels](panels.md) (optional, except the back inlet panel)
+8. [Feeder hardware](feeders.md)
+9. [Reel holder](reel-holder.md)
+10. Then: [Software Setup](../software/index.md) and [Calibration](../calibration/index.md)
 
 ## Before you start
 

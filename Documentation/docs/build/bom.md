@@ -160,7 +160,7 @@ cheaper.
 ## Fasteners
 
 All metric. SHCS = socket head cap screw, BHCS = button head. Counts are for a machine **without**
-the acrylic panel; the differences with it are noted. The [build pages](frame/index.md) say where
+the acrylic panel; the differences with it are noted. The [build pages](index.md#order) say where
 each one goes.
 
 | Qty | Fastener | Where |
@@ -172,26 +172,36 @@ each one goes.
 | 4 | M5x30 BHCS | motor mount bearing stacks |
 | 4 | M5x25 BHCS | XY joints, top |
 | 4 | M5x16 BHCS | XY joints, bottom |
+| 1 | M5x25 screw | toolhead Z idler |
 | 8 | M5x10 BHCS | motor mounts to the 2020 |
 | 4 | M5x10 SHCS | touchscreen arm to the gantry |
 | 2 | M4x16 SHCS | touchscreen arm |
+| 4 | M4x10 screw | 24 V supply to its mount |
 | 2 | M3x40 SHCS | belt tension screws |
-| 8 | M3x30 SHCS | motors |
+| 9 | M3x30 SHCS | XY motors (8), toolhead belt tensioner (1) |
 | 4 | M3x25 SHCS | up camera mount |
 | 8 (16 with acrylic) | M3x16 SHCS | adjustable plate brackets (and plate corners with acrylic) |
 | 19 | M3x12 SHCS | XY joints to carriages (8), plate brackets (8), camera datum (3) |
-| 14 (6 with acrylic) | M3x10 SHCS | plate corners (8), PCB mounts (6) |
-| ~26 | M3x8 SHCS | linear rails (every other hole) |
+| 28 (20 with acrylic) | M3x10 SHCS | plate corners (8), PCB mounts (6), toolhead to its block (2), back panels (4), PSU mounts (8) |
+| ~109 | M3x8 SHCS | linear rails (~26), toolhead (9), block to the MGN12 carriage (4), panels (44), electronics mounts (26) |
 | 27 | M3 screw, short (length not critical) | feeders, 9 each |
-| 10 (8 with acrylic) | M3x6 SHCS | double brackets (8), plate spacers (2) |
+| 12 (10 with acrylic) | M3x6 SHCS | double brackets (8), plate spacers (2), toolhead LED mounts (2) |
 | 4 | M2.5x16 SHCS | up camera module |
 | 8 | M2.5x8 SHCS | touchscreen and Pi |
+| 4 | M2.5x4 screw | toolhead rotation motor |
+| 5 | M2x8 screw | toolhead Z rail |
+| 4 | M2x6 screw | down camera |
+| 4 | M2x4 screw | toolhead rotation motor block |
 | 10 | M5 hex nut | |
 | 2 | M4 hex nut | |
 | 21 | M3 hex nut | staging plate 8, up camera 4, feeders 9 |
 | 4 | M2.5 hex nut | |
-| 28 | M5 washer | |
+| 29 | M5 washer | (+ a few spare to shim the toolhead Z idler) |
 | 2 | M3 washer | |
+
+The two `Belt Retainer`s that clamp the CoreXY belts to the toolhead block need a few small M3
+screws of their own; take the length from the part.
+
 | 20 | M5 T-nut, 20-series, spring-loaded (self-aligning) | motor mounts 8, XY joints 8, touchscreen arm 4. About $6.99 for 50 ([Amazon](https://a.co/d/0hFR1k8B)) |
 | ~84 | M3 T-nut, 20-series, spring-loaded (self-aligning) | rails ~26, staging plate 26, side and back panels 16, electronics mounts 16. About $16.99 for 100 ([Amazon](https://a.co/d/04vKQjJW)) |
 | 3 | T-nut and screw | one per feeder, on the front rail |

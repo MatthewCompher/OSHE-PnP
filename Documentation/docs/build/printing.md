@@ -43,18 +43,22 @@ unless the table says differently.
 | `CoreXY Gantry/RailSpacer` | 8 (optional) | 4 under each MGN9 rail; they sit in the V-slot and help line the rail up |
 
 ### Toolhead
+Print settings for the toolhead: 15 % gyroid, 4 walls, 5 top and bottom layers, no supports
+([4. Toolhead](toolhead.md#print)). The editable Fusion 360 design is `Toolhead/PNP Toolhead.f3d`.
+
 | File | Qty | Notes |
 |---|---|---|
-| `Toolhead/Main Body`, `Block`, `Motor Block` | | |
-| `Toolhead/Tensioner`, `Belt Clamp`, `Belt Clamp Thick`, `Belt Retainer x2` | | belt ends on the toolhead; which belt clamp is used is still to be confirmed |
-| `Toolhead/LED Mount 1`, `LED Mount 2` | | down-light LEDs |
-| `Toolhead/PG7 Mount`, `PUG Mount 1`, `PUG Mount 2` | | `PG7 Mount` holds a PG7 cable gland; the PUG mounts hold the toolhead end of the wiring harness (see PUG below) |
-| `Toolhead/Stopper 1`, `Stopper 2`, `Spacer` | | |
-| `Toolhead/Logo Plate`, `Logo Insert` | | cosmetic; the insert can be a second colour |
-
-!!! warning "Ongoing"
-    Toolhead quantities are left blank until the toolhead guide is written. The editable Fusion
-    360 design of the whole toolhead is `Toolhead/PNP Toolhead.f3d`.
+| `Toolhead/Main Body`, `Motor Block` | 1 each | **PETG** |
+| `Toolhead/Block` | 1 | joins the toolhead to the MGN12 carriage |
+| `Toolhead/Belt Retainer x2` | 2 | clamp the CoreXY belts to the `Block` |
+| `Toolhead/Tensioner` | 1 | accent colour; Z belt tensioner |
+| `Toolhead/Belt Clamp` **or** `Belt Clamp Thick` | 1 | accent colour; either one |
+| `Toolhead/Spacer` | 1 | Z idler spacer |
+| `Toolhead/Stopper 1`, `Stopper 2` | 1 each | accent colour; Z rail stoppers |
+| `Toolhead/LED Mount 1`, `LED Mount 2` | 1 each | accent colour; down-camera lights |
+| `Toolhead/PUG Mount 1`, `PUG Mount 2` | 1 each | accent colour; or `PG7 Mount` instead, for a PG7 cable gland |
+| `Toolhead/Logo Plate` | 1 | |
+| `Toolhead/Logo Insert` | 1 | **translucent** |
 
 **PUG** (parametric umbilical gland) grips each end of the wiring harness ("umbilical") that runs to
 the toolhead: it takes the strain off the wires and lets the harness flex a little. Our PUG mounts
@@ -93,15 +97,15 @@ The feeder parts are licensed **CC BY-NC 4.0** (non-commercial). Settings and as
 | `Electrical/Electronic Mounts/24V PSU Mount 1`, `24V PSU Mount 2 x2` | 1 + 2 | 24 V supply |
 | `Electrical/Electronic Mounts/5V PSU Mount 1`, `5V PSU Mount 2` | 1 each | 5 V supply (Mean Well LRS-50-5) |
 | `Electrical/Electronic Mounts/Arduino Mount`, `Control Board Mount` | 1 each | Arduino Uno, Octopus Pro |
-| `Electrical/Electronic Panels/Electronics Base L1-L3, R1-R3` | 1 each | electronics panels, left and right |
+| `Electrical/Electronic Panels/Electronics Base L1-L3, R1-R3` | 1 each | side panels, left and right ([7. Panels](panels.md), optional) |
 | `Electrical/Electronic Panels/Electronics Cap L1-L3, R1-R3` | 1 each | plus the optional `Cap L2 / R2 Multicolor Insert` |
 | `Electrical/Electronic Panels/Electronics LED L1-L3, R1-R3` | 1 each | |
-| `Electrical/Electronic Panels/Back Inlet`, `Back Solid` | 1 each | |
-| `Electrical/Electronic Panels/Panel Clip x6` | 6 | |
+| `Electrical/Electronic Panels/Back Inlet`, `Back Solid` | 1 each | `Back Inlet` is required: it holds the AC inlet |
+| `Electrical/Electronic Panels/Panel Clip x6` | 6 | accent colour; only with a bottom panel |
 | `Electrical/Misc/Frame PUG 1`, `Frame PUG 2` | 1 each | hold the frame end of the wiring harness (see PUG below) |
 | `Electrical/Misc/TPU Foot x4` | 4 (optional) | print in **TPU**; one under each leg |
 
-The electronics guide is still being written: it will confirm where each part goes.
+Panels print in PLA at 10 to 15 % gyroid, 2 to 3 walls ([7. Panels](panels.md#print)). Where the mounts go: [5. Electronics and Wiring](electronics.md#mount-the-electronics).
 
 !!! tip "The camera datum must be flat and crisp"
     The cameras use the datum's white dots as their reference. Print it slowly with a fresh, flat

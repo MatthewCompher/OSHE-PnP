@@ -1,4 +1,4 @@
-# 6. Feeder Hardware
+# 8. Feeder Hardware
 
 V3 uses the **0816 tape feeder** (original design by mgrl), via a
 [low-profile worm-gear remix](https://makerworld.com/en/models/778189-0816-low-profile-worm-gear-feeder-pick-and-place)
