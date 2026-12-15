@@ -43,7 +43,7 @@ Approach: ISO 12100 style. For each hazard, first design it out, then guard or l
 | Unexpected motion after power loss | whole machine | Klipper needs homing after every power-up; a job never resumes by itself |
 | Unexpected motion from the network | whole machine | Moonraker trusts the local network: connect it only to a network you trust; a running job blocks other machine buttons |
 | Electric shock (mains) | AC inlet, mains connectors, power supply terminals | Mains enters through a fused, earthed AC inlet; the earth wire goes to both power supplies; mains connections in lever connectors, kept away from moving parts and covered by the panels; **unplug before touching anything** |
-| Electrical (24 V, 5 V) | power supplies, Octopus, wiring | 24 V protected by the Octopus blade fuses; low-voltage wiring kept apart from mains; switch off and unplug before working on it |
+| Electrical (24 V, 5 V) | power supplies, Octopus, wiring | 24 V protected by the Octopus 15 A blade fuses; low-voltage wiring kept apart from mains; switch off and unplug before working on it |
 | Compressed air (about 70 psi) | compressor, tubing, valve, venturi | The valve closes on power loss or any Klipper fault (`shutdown_value: 0`); switch the compressor off and bleed the line before disconnecting tubing |
 | Noise (hearing) | compressor, venturi exhaust | compressor placed away from the operator; silencer on the venturi exhaust; **hearing protection for extended use** or above 85 dBA |
 | Heat | stepper drivers | No heaters on the machine; drivers run at 0.5 - 1.0 A, well below the TMC5160 limits; board fan output (FAN0) |

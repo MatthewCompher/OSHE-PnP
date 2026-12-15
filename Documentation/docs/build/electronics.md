@@ -18,7 +18,7 @@
 | Feeder servos and peel motors | one MG90S-type servo and one N20 peel motor per feeder ([Feeder Hardware](feeders.md)) | servo signal to the Uno; power from the **separate 5 V supply** |
 | Solenoid valve (TAILONZ 3V210-08, **12 V**) | vacuum on/off | Octopus **FAN2**, header jumper set to **12 V** |
 | 24 V supply | power for the Octopus | Octopus power input |
-| Fuses | mains: the fuse in the AC inlet; 24 V: the blade fuses on the Octopus Pro's power inputs | AC inlet; Octopus |
+| Fuses | mains: the fuse in the AC inlet; 24 V: the **15 A** blade fuses on the Octopus Pro's power inputs | AC inlet; Octopus |
 | 5 V supply (Mean Well LRS-50-5) | Raspberry Pi, feeder servos and peel motors, frame LEDs | Pi 5 V input, servo 5 V rail, LED strips (the Uno is powered over USB from the Pi) |
 
 ## Pin map

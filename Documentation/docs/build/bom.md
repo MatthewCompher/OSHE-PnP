@@ -50,7 +50,7 @@ Everything you buy to build one V3 machine, plus filament and tools. Printed par
 |---|---|---|---|
 | 1 | **BigTreeTech Octopus Pro V1.1** (STM32H723), without drivers | $96.58 | [BIQU](https://biqu.equipment/collections/control-board/products/bigtreetech-octopus-pro-v1-0-chip-f446): choose **Octopus Pro V1.1 with Chip H723 / Without drivers**. Ours came with its blade fuses fitted; the listing says the H723 version may not, so check before powering up |
 | 4 | **TMC5160T** stepper drivers (X, Y, Z, nozzle rotation) | $57.56 for 4 | [BIQU, 4-pack](https://biqu.equipment/products/bigtreetech-tmc5160-v1-0-driver-spi-mode-silent-high-precision-stepstick-stepper-motor-driver-with-heatsink-for-skr-v1-3-gen-v1-4-reprap?variant=40301979500642) |
-| 1 | **Raspberry Pi 4** (4 GB) | est. $120 (ours was salvaged) | [SparkFun](https://www.sparkfun.com/raspberry-pi-4-model-b-4-gb.html) |
+| 1 | **Raspberry Pi 4**: ours is the **1 GB** model and runs the machine; 2 GB or more makes installs easier ([Known Limitations](../overview/limitations.md#machine)) | est. $120 for 4 GB (ours was salvaged) | [SparkFun](https://www.sparkfun.com/raspberry-pi-4-model-b-4-gb.html) |
 | 1 | 5" touchscreen, EastRising **ER-TFTV050A3** (capacitive, 800 x 480, MIPI DSI) | $38 | [BuyDisplay](https://www.buydisplay.com/5-inch-capacitive-touch-ips-display-800x480-mipi-dsi-interface-for-raspberry-pi) |
 | 1 | 24 V power supply | salvaged (est. $30) | from an Ender 3 |
 | 1 | AC power inlet (fits the back panel cutout) | salvaged | from the Ender 3 power supply |

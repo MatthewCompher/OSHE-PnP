@@ -41,10 +41,9 @@ disagrees with an older page in these docs, this page is newer.
 | USB | both cameras in the Pi's black (USB 2) ports; Uno and Octopus in the blue (USB 3) ports; no hub |
 | Board | the test board on the plate was emptied |
 
-**Pi-only settings.** The Pi's copy of `Software/pnpvision/config.toml` has two package edits
-that are not in the repository: `[packages."R_0402_1005Metric"]` with `tip = "N045"` and
-`flip_check = false`, and `[packages."R_0805_2012Metric"]` with `flip_check = false`. Copy them into
-the repository (watch for duplicate sections) before you overwrite the Pi's file.
+**Settings.** The repository's `Software/pnpvision/config.toml` matches the Pi's as of 2026-12-14:
+0402 on the N045 tip, the flip check off for 0402 and 0805, slower touch and release Z
+(300 mm/min) and longer vacuum waits (400 / 400 ms) than the November acceptance runs.
 
 **Updating the Pi.** The Pi has no internet of its own (it gets it through the laptop's internet
 connection sharing). Its pnpvision files were copied over with `scp`, so `git status` there shows

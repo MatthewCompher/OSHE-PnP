@@ -56,7 +56,7 @@ Klipper fault or power loss (`value: 0`, `shutdown_value: 0`).
 | Valve | `VALVE_ON` / `VALVE_OFF` in the Mainsail console click the valve |
 | Vacuum | compressor at pressure, `VALVE_ON`, cover the tip with a finger: you should feel suction; a 0603 should jump to the tip |
 
-pnpvision switches the valve itself: vacuum on 150 ms before lifting at the pick, off 200 ms
+pnpvision switches the valve itself: vacuum on 400 ms before lifting at the pick, off 400 ms
 before lifting at the place (`config.toml [run] vac_ms / release_ms`).
 
 !!! warning "Noise"

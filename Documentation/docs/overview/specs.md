@@ -6,6 +6,8 @@
 |---|---|
 | Motion | CoreXY (Voron-inspired), sensorless homing, refined by visual homing on a datum dot |
 | Travel | X 0 - 235 mm, Y 0 - 343 mm, Z 0 - 51 mm |
+| Staging area | about 210 x 210 mm |
+| Largest PCB | about 210 x 90 mm (the up camera, datum, reject bin and mounts take the rest of the plate) |
 | Limits | Klipper max 600 mm/s and 7500 mm/s²; jobs run at 400 mm/s and 5000 mm/s²; Z capped at 50 mm/s |
 | Repeatability | about 0.01 mm measured with the down camera |
 | Nozzle | one nozzle, Samsung CP40 tips (N08 for 0603/0805) |
@@ -21,7 +23,7 @@
 | Power | 24 V supply (from the Ender 3) for the Octopus; Mean Well LRS-50-5 (5 V, 10 A) for the Pi, servos and frame LEDs; mains in through a fused AC inlet |
 
 !!! warning "Ongoing"
-    Machine footprint and maximum PCB size are still to be measured and added.
+    The machine's footprint (width x depth x height) is still to be measured and added.
 
 ## Performance (acceptance runs, 2026-11-18)
 
